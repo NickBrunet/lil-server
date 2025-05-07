@@ -1,0 +1,5 @@
+name: lil-Combat
+main: com.k9lil.combat.Main
+version: 1.0
+api-version: 1.20
+depend: [lil-Core]

@@ -1,0 +1,4 @@
+name: lil-Core
+version: 1.0
+main: com.k9lil.Main
+api-version: 1.20
