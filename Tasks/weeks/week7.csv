@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+World Generation,Create WorldResetManager to handle scheduled resets,0,False,,
+World Generation,Hook into world creation with custom biome setup,0,False,,1
+World Generation,"Define zone types: PvE, loot, raid, resource",0,False,,1
+World Generation,Generate base terrain using custom generator/config,0,False,,2
+World Generation,Save and backup world before reset,0,False,,1
+Loot Chests,Place random loot chests in defined zones on generation,0,False,,3
+Loot Chests,Create weighted loot table system,0,False,,6
+Loot Chests,Reload loot chests on world reset,0,False,,1
+Loot Chests,Prevent re-looting with player UUID cache,0,False,,6
+Loot Chests,Add /chestreset admin command,0,False,,6
+PvE Zones,Spawn mobs in PvE zones via config (zombie/skeleton),0,False,,3
+PvE Zones,"Add region tags: PvE, SafeZone, CombatZone",0,False,,3
+PvE Zones,Reward Souls/loot for PvE monster kills,0,False,,11
+PvE Zones,Prevent player damage in SafeZones,0,False,,12
+PvE Zones,Connect monster kills to quest system,0,False,,13
+Reset & Config,Trigger world reset every 2 weeks with timer,0,False,,1
+Reset & Config,Broadcast countdown before reset,0,False,,16
+Reset & Config,Add config to adjust reset interval,0,False,,16
+Reset & Config,Save all player inventory before reset,0,False,,16
+Reset & Config,Restore inventory/location after reset,0,False,,19

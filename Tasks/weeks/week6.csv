@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Island System,Define IslandManager to manage player islands,0,False,,
+Island System,Hook into world generation (flat world/dimension),0,False,,1
+Island System,Generate new island on first use with base layout,0,False,,2
+Island System,Save island world folders per player UUID,0,False,,3
+Island System,Track ownership of each island,0,False,,1
+Island Travel,Implement /island command to teleport to island,0,False,,1
+Island Travel,Implement /island return to leave island,0,False,,6
+Island Travel,Block teleport if in combat or raid,0,False,,6
+Island Travel,Add travel cooldown (e.g. 60s),0,False,,6
+Island Travel,Add success/failure feedback messages,0,False,,6
+Island Storage,Place prebuilt chests during island generation,0,False,,3
+Island Storage,Create IslandBank to store Coins and Souls,0,False,,1
+Island Storage,Store island bank data in PlayerProfile,0,False,,12
+Island Storage,Prevent external looting of island chests,0,False,,11
+Island Storage,Implement /bank command to view balances,0,False,,13
+Island Safety,Block PvP/raiding on island dimension,0,False,,2
+Island Safety,Disallow generator placement on islands,0,False,,11
+Island Safety,Add config for visitor settings (on/off),0,False,,1
+Island Safety,Prevent /island use during raid or enemy zone,0,False,,7
+Island Safety,Test island unload/reload and player return,0,False,,4

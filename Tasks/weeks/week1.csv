@@ -1,0 +1,28 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Plugin Setup,Create lil-Core plugin project and plugin.yml (basic metadata),0,False,,
+Plugin Setup,Create main plugin class with onEnable/onDisable,0,False,,
+Plugin Setup,Register /coretest command and confirm console output,0,False,,
+Plugin Setup,Create a logger wrapper class for standardized logging,0,False,,
+Plugin Setup,Set up config loader with defaults and reloadable values,0,False,,
+Player Profile,"Design PlayerProfile class (XP, level, metadata)",0,False,,1
+Player Profile,Load player data from YAML or JSON on join,0,False,,6
+Player Profile,Save player data on quit or via command,0,False,,7
+Player Profile,Handle missing data files with defaults,0,False,,7
+Player Profile,Create ProfileManager to track active player profiles,0,False,,6
+Player Profile,Log successful load/save of profiles with values,0,False,,8
+Leveling System,Define XP-to-level curve (flat or exponential),0,False,,7
+Leveling System,"Implement addXP(player, amount) and auto-level up check",0,False,,12
+Leveling System,Cap XP per level and carry excess into next level,0,False,,12
+Leveling System,"Track and store total XP, current XP, and level",0,False,,12
+Commands & Debug,Implement /level to show current XP and level,0,False,,15
+Commands & Debug,Implement /addxp <amount> to simulate XP gain,0,False,,12
+Commands & Debug,Implement /setlevel <level> for admin testing,0,False,,15
+Commands & Debug,Add validation and permission checks for commands,0,False,,16
+Commands & Debug,Log XP and level changes to player and/or console,0,False,,13
+Events & Polish,Create PlayerLevelUpEvent custom Bukkit event,0,False,,15
+Events & Polish,Trigger PlayerLevelUpEvent on level up,0,False,,21
+Events & Polish,Broadcast or log level-up message in console,0,False,,22
+Events & Polish,Add config option to toggle level-up broadcast,0,False,,21
+Validation & Testing,Test full session: join → gain XP → level up → quit → rejoin,0,False,,8
+Validation & Testing,"Verify persistence, XP rollovers, no duplication",0,False,,13
+Validation & Testing,Manually corrupt save file and verify fallback/defaults,0,False,,8

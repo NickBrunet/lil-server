@@ -1,0 +1,23 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Raid System,"Create RaidSession class (attacker, target, time, status)",0,False,,
+Raid System,Create RaidManager to track active raids,0,False,,1
+Raid System,Implement /raid <player> command,0,False,,2
+Raid System,Check cooldowns and protection status before raid,0,False,,3
+Raid System,Deduct Soul cost to initiate raid,0,False,,3
+Raid System,Broadcast raid start with attacker/defender info,0,False,,3
+Protection System,Add generator protection attribute (e.g. soul shield),0,False,,
+Protection System,Implement /protectgen command to add defense,0,False,,7
+Protection System,Use Souls or Coins to activate protection,0,False,,12
+Protection System,Prevent raid if protection is active,0,False,,4
+Protection System,Expire protection after time or raid,0,False,,8
+Protection System,Save/load generator protection in player data,0,False,,7
+Raid Tools,"Create placeholder raid tools (TNT wand, ward destroyer)",0,False,,
+Raid Tools,Add /buyraidtool <tool> with Soul cost,0,False,,13
+Raid Tools,Log tool usage in debug,0,False,,14
+Raid Tools,Track destruction of defenses using tools,0,False,,13
+Raid Tools,Mark raid as successful if objectives completed,0,False,,16
+Rewards & Config,Award coin yield to attacker on success,0,False,,17
+Rewards & Config,Add cooldowns for attacker and defender after raid,0,False,,4
+Rewards & Config,Track and save last raid timestamps,0,False,,19
+Rewards & Config,"Add config: soul cost, cooldowns, raid caps",0,False,,5
+Rewards & Config,Add /raidstatus to view current/active raid sessions,0,False,,2

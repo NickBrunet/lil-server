@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+XP & Level,"Analyze XP sources (kills, quests, events)",0,False,,
+XP & Level,Adjust XP-to-level formula,0,False,,1
+XP & Level,Add XP multipliers for zones/difficulty,0,False,,1
+XP & Level,Simulate 30 players and test pacing,0,False,,2
+XP & Level,Add /xpdebug to simulate XP and log,0,False,,2
+Soul Economy,Analyze average Soul income/hour,0,False,,
+Soul Economy,Adjust quest and raid Soul rewards,0,False,,6
+Soul Economy,"Tune Soul prices (unlock, tools, protect)",0,False,,7
+Soul Economy,Add /souldebug to track Soul flow,0,False,,7
+Soul Economy,Add config scaling for Soul income,0,False,,6
+PvP Balance,Tune base damage for classes and weapons,0,False,,
+PvP Balance,Adjust PvP multipliers by class,0,False,,11
+PvP Balance,Balance cooldowns and delay mechanics,0,False,,12
+PvP Balance,Log damage stats during PvP,0,False,,12
+PvP Balance,Create /damagegraph to visualize PvP balance,0,False,,12
+Generator Balance,Scale generator output by tier,0,False,,
+Generator Balance,Cap max generator income/day,0,False,,16
+Generator Balance,Balance raid Soul cost vs reward,0,False,,17
+Generator Balance,Simulate 100 raids and analyze ratios,0,False,,18
+Generator Balance,Add /genbalance to view output by tier,0,False,,16

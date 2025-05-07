@@ -1,0 +1,20 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Player Tools,Add /inspect <player> to view profile data,0,False,,
+Player Tools,"Add /setxp, /setlevel, /setsouls admin commands",0,False,,1
+Player Tools,Create /giveclass <player> <class>,0,False,,1
+Player Tools,Add /wipeplayer <player> with confirmation,0,False,,1
+Player Tools,Log admin actions to console and audit file,0,False,,1
+World Tools,Add /givegen <player> <tier> for testing,0,False,,
+World Tools,Add /resetisland <player> to regenerate island,0,False,,6
+World Tools,Add /regenbank <player> to reset soul/coin bank,0,False,,6
+World Tools,Log generator debug info when debug mode is on,0,False,,6
+Quest & Raid Tools,Add /triggerquest <id> for manual start,0,False,,
+Quest & Raid Tools,Add /completequest <id> to force finish,0,False,,10
+Quest & Raid Tools,Add /forceraid <attacker> <defender>,0,False,,10
+Quest & Raid Tools,Log forced quest/raid events with metadata,0,False,,11
+Quest & Raid Tools,Add /resetquests <player> for testing,0,False,,10
+Debug Infra,"Create /debug toggle system (xp, gen, quest, pvp)",0,False,,
+Debug Infra,Store debug settings per admin player,0,False,,15
+Debug Infra,Output extra system info when debug is on,0,False,,15
+Debug Infra,Track execution time of major systems,0,False,,15
+Debug Infra,Add tab-complete + suggestions to admin cmds,0,False,,15

@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Test Planning,Set up private test environment,0,False,,
+Test Planning,"Define test scenarios: leveling, raiding, quests",0,False,,1
+Test Planning,Invite testers and assign focus areas,0,False,,1
+Test Planning,Write test plan and checklist in /docs,0,False,,2
+Test Planning,Add /feedback command for in-game reporting,0,False,,1
+Bug Reporting,Create /bugreport <msg> for testers,0,False,,
+Bug Reporting,Auto-log bug reports to file with metadata,0,False,,6
+Bug Reporting,"Tag bugs by category (UI, logic, data)",0,False,,6
+Bug Reporting,Add /buglist command to view bugs,0,False,,6
+Bug Reporting,"Set up priority list (critical, minor, polish)",0,False,,6
+Fixes & QA,Fix top 5 bugs reported during test,0,False,,6
+Fixes & QA,Resolve 5 minor UI/logic polish issues,0,False,,6
+Fixes & QA,Ensure system data reloads correctly,0,False,,1
+Fixes & QA,"Test edge cases: mid-raid logout, corrupt quest",0,False,,6
+Fixes & QA,"Add logs to level-up, raid end, island entry",0,False,,6
+Data Review,Export player data to JSON backup,0,False,,
+Data Review,"Review economy totals: souls, coins",0,False,,17
+Data Review,Check XP distribution across all levels,0,False,,17
+Data Review,Verify OP-only access to admin commands,0,False,,6
+Data Review,Implement /fullcheck to validate systems,0,False,,6

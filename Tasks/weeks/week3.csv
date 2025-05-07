@@ -1,0 +1,25 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Soul System,Create PlayerSouls attribute in PlayerProfile,0,False,,
+Soul System,Implement getSouls() and addSouls() with logging,0,False,,1
+Soul System,Add /souls command to view balance,0,False,,2
+Soul System,Add /givesouls <amount> debug command,0,False,,2
+Soul System,Log soul gain events (e.g. kills),0,False,,2
+Soul System,Send message when player earns souls,0,False,,2
+Quest Framework,"Create QuestDefinition model (id, name, condition, reward)",0,False,,
+Quest Framework,Design QuestRegistry to store all quests,0,False,,7
+Quest Framework,Load quest data from JSON/YAML config,0,False,,8
+Quest Framework,"Add PlayerQuestData to PlayerProfile (quests, progress)",0,False,,1
+Quest Framework,Track quest progress via kill/mine events,0,False,,10
+Quest Logic,"Register quest events: on kill, mine, visit",0,False,,11
+Quest Logic,Check for quest completion + reward Souls,0,False,,11
+Quest Logic,Save completed quest status in player file,0,False,,10
+Quest Logic,Prevent repeatables unless flagged,0,False,,13
+Quest Logic,Add support for daily/weekly quest types,0,False,,7
+Commands & Debug,Implement /quests to list active quests + progress,0,False,,10
+Commands & Debug,Implement /questlog to show completed quests,0,False,,14
+Commands & Debug,Implement /questadmin to assign/remove quests,0,False,,7
+Commands & Debug,Log errors for unknown quests or corrupt data,0,False,,9
+Testing & Polish,Simulate kill-quest for soul reward,0,False,,12
+Testing & Polish,Test progress saving/loading on relog,0,False,,13
+Testing & Polish,Add config to toggle soul rewards from quest actions,0,False,,5
+Testing & Polish,Verify multiple quests track and reward independently,0,False,,10

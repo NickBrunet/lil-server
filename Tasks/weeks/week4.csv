@@ -1,0 +1,23 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+PvP Combat System,Create CombatTracker to record attacker/victim,0,False,,
+PvP Combat System,Hook into Bukkit damage events and log PvP hits,0,False,,1
+PvP Combat System,Cancel damage if PvP is disabled or restricted,0,False,,2
+PvP Combat System,Apply class-based damage multipliers,0,False,,9
+PvP Combat System,Track combat tag (15s duration),0,False,,2
+PvP Combat System,Prevent class switching while tagged,0,False,,5
+PvP Combat System,Add /combatstatus debug command,0,False,,1
+Class Core System,Design PlayerClass enum/data model,0,False,,
+Class Core System,Create ClassRegistry to load all classes on startup,0,False,,8
+Class Core System,Add PlayerClass field to PlayerProfile,0,False,,8
+Class Core System,Save/load unlocked and current class per player,0,False,,9
+Class Core System,Implement /class command to view/select class,0,False,,10
+Unlock & Restriction,Require XP level or Souls to unlock classes,0,False,,10
+Unlock & Restriction,Show locked classes with requirements in /class,0,False,,12
+Unlock & Restriction,Implement /unlockclass <name> command,0,False,,12
+Unlock & Restriction,Deduct XP or Souls upon unlock,0,False,,13
+Unlock & Restriction,Message or broadcast successful unlock,0,False,,13
+Testing & Tuning,Test PvP without class → then with bonuses,0,False,,4
+Testing & Tuning,Verify class is retained after relog,0,False,,11
+Testing & Tuning,Prevent class swap in combat or cooldown,0,False,,6
+Testing & Tuning,Add config: allow mid-combat switch / free unlock,0,False,,12
+Testing & Tuning,Add class switch cooldown (e.g. 60s),0,False,,6

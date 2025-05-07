@@ -1,0 +1,20 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Quest Types,"Add new quest types: block break, travel, raid success",0,False,,
+Quest Types,Create quest objective builder/factory by type,0,False,,1
+Quest Types,Add validation for custom fields in quest types,0,False,,2
+Quest Types,Support multi-step quests (e.g. kill + break),0,False,,1
+Quest Rotation,Create QuestRotationManager to manage rotating quests,0,False,,
+Quest Rotation,Store rotation seed for daily/weekly quest cycles,0,False,,5
+Quest Rotation,Select random quests per category each day/week,0,False,,6
+Quest Rotation,Replace expired quests automatically,0,False,,7
+Quest Rotation,Add /questreload command to reload rotation,0,False,,5
+Quest Scaling,Add difficulty config to quests (easy/med/hard),0,False,,1
+Quest Scaling,Scale quest targets based on player level/class,0,False,,10
+Quest Scaling,Match player to quests using stats and rules,0,False,,11
+Quest Scaling,Store scaling metadata in quest definitions,0,False,,10
+Quest Scaling,Show difficulty/reward tier in /quests,0,False,,12
+Config & Debug,Add config: rotation interval and pool size,0,False,,5
+Config & Debug,Color-code quests by difficulty in UI,0,False,,13
+Config & Debug,Add /dailyquests and /weeklyquests commands,0,False,,7
+Config & Debug,Add /questinfo <id> to inspect quest metadata,0,False,,5
+Config & Debug,"Log rotation, assignment, and quest match events",0,False,,6

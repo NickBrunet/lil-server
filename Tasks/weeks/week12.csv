@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Final Polish,Review and improve all in-game messages,0,False,,
+Final Polish,Add tooltip/lore to custom items,0,False,,1
+Final Polish,"Polish command outputs (headers, alignment)",0,False,,1
+Final Polish,"Add sound effects to level up, raid, quest",0,False,,1
+Final Polish,Test full UI flow with 2 players,0,False,,1
+Automation,Automate world backup every 24 hours,0,False,,
+Automation,Schedule database export every 3 days,0,False,,6
+Automation,Auto-reset world every 2 weeks,0,False,,6
+Automation,Send Discord/webhook alert on reset,0,False,,8
+Automation,Add /maintenance toggle command,0,False,,6
+Documentation,Write README for plugin structure,0,False,,
+Documentation,Document quest/class/generator structure,0,False,,11
+Documentation,Create onboarding checklist for new devs,0,False,,11
+Documentation,Document folder layout and file purpose,0,False,,11
+Documentation,Write server start/test/deploy workflow,0,False,,11
+Future Planning,Create roadmap.md for post-launch ideas,0,False,,
+Future Planning,Write v1.0 patch notes,0,False,,16
+Future Planning,Add /version command to print build ID,0,False,,16
+Future Planning,Schedule patch window after launch,0,False,,16
+Future Planning,Review modularization opportunities,0,False,,16
