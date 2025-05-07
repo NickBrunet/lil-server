@@ -1,38 +1,64 @@
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+# =======================
+# Build Outputs
+# =======================
+/target/
+*/target/
 
-### IntelliJ IDEA ###
+# Maven Wrapper Files
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# =======================
+# IntelliJ IDEA
+# =======================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# IntelliJ cache
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
-*.iws
-*.iml
-*.ipr
 
-### Eclipse ###
-.apt_generated
+# =======================
+# Eclipse
+# =======================
 .classpath
-.factorypath
 .project
-.settings
+.settings/
+.apt_generated
+.factorypath
 .springBeans
 .sts4-cache
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+# =======================
+# NetBeans
+# =======================
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
 
-### VS Code ###
+# =======================
+# VS Code
+# =======================
 .vscode/
 
-### Mac OS ###
+# =======================
+# OS/Editor Junk
+# =======================
 .DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.tmp
+
+# =======================
+# Logs and crash reports
+# =======================
+*.log
+hs_err_pid*
