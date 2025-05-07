@@ -1,6 +1,6 @@
 Group,Task,Score,Late,CompletedDate,Prerequisite
-Plugin Setup,Create lil-Core plugin project and plugin.yml (basic metadata),0,False,,
-Plugin Setup,Create main plugin class with onEnable/onDisable,0,False,,
+Plugin Setup,Create lil-Core plugin project and plugin.yml (basic metadata),100,False,2025-05-07 17:01,
+Plugin Setup,Create main plugin class with onEnable/onDisable,10,False,,
 Plugin Setup,Register /coretest command and confirm console output,0,False,,
 Plugin Setup,Create a logger wrapper class for standardized logging,0,False,,
 Plugin Setup,Set up config loader with defaults and reloadable values,0,False,,
