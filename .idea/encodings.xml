@@ -9,20 +9,22 @@
     <file url="file://$PROJECT_DIR$/lil-Core/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Economy/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Economy/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/lil-Generation/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/lil-Generation/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lil-Factions/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lil-Factions/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lil-Generators/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lil-Generators/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Gui/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Gui/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Islands/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Islands/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Mining/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Mining/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lil-Profile/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lil-Profile/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Progression/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Progression/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Quests/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Quests/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/lil-Raiding/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/lil-Raiding/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Structures/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Structures/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/lil-Utilities/src/main/java" charset="UTF-8" />

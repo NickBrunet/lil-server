@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Factions Core,"Design Faction class (name, members, home, rank)",0,False,,
+Factions Core,Create FactionManager to track all active factions,0,False,,1
+Factions Core,Link PlayerProfile to a faction (or null if no faction),0,False,,1
+Factions Core,Create basic /faction command with subcommands,0,False,,2
+Faction Commands,Implement /f create <name> and prevent duplicates,0,False,,4
+Faction Commands,Implement /f invite <player> and invitation system,0,False,,4
+Faction Commands,Implement /f join <name> to accept an invite,0,False,,6
+Faction Commands,Implement /f leave and /f kick commands,0,False,,4
+Faction Commands,Implement /f disband with confirmation,0,False,,4
+Faction Data,Store all faction data in JSON or YAML,0,False,,2
+Faction Data,Load and save all factions on enable/disable,0,False,,10
+Faction Data,Add unique faction UUID and creation timestamp,0,False,,1
+Faction Roles,"Add roles: Leader, Officer, Member",0,False,,1
+Faction Roles,"Only leaders can promote, demote, or kick",0,False,,13
+Faction Chat,Add private faction chat toggle,0,False,,3
+Faction Chat,"Allow formatting for messages (e.g., rank prefix)",0,False,,15
+Testing,Test invite → join → kick → disband flow,0,False,,6
+Testing,Ensure data is saved/loaded correctly with members,0,False,,10
+Testing,Test rank-based restrictions on commands,0,False,,14
+Polish & Future,Design placeholder hooks for land claiming system,0,False,,1

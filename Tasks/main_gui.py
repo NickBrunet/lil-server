@@ -76,7 +76,7 @@ class TaskManagerApp:
 		header_frame = ttk.Frame(root)
 		header_frame.pack(padx=10, pady=5)
 		ttk.Label(header_frame, text="Select Week:").pack(side="left")
-		self.week_selector = ttk.Combobox(header_frame, textvariable=self.selected_week, values=list(range(1, 13)), width=5)
+		self.week_selector = ttk.Combobox(header_frame, textvariable=self.selected_week, values=list(range(1, 18)), width=5)
 		self.week_selector.pack(side="left", padx=5)
 		self.week_selector.bind("<<ComboboxSelected>>", lambda e: self.load_week())
 

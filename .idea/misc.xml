@@ -9,7 +9,10 @@
     </option>
     <option name="ignoredFiles">
       <set>
+        <option value="$PROJECT_DIR$/lil-Economy/pom.xml" />
+        <option value="$PROJECT_DIR$/lil-Progression/pom.xml" />
         <option value="$PROJECT_DIR$/lil-Structures/pom.xml" />
+        <option value="$PROJECT_DIR$/lil-Utilities/pom.xml" />
         <option value="$PROJECT_DIR$/lil-Utils/pom.xml" />
       </set>
     </option>

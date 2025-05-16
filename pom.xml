@@ -9,20 +9,15 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>lil-Profile</module>
         <module>lil-Core</module>
-        <module>lil-Utilities</module>
-        <module>lil-Generation</module>
+        <module>lil-Generators</module>
         <module>lil-Gui</module>
         <module>lil-Combat</module>
         <module>lil-Mining</module>
-        <module>lil-Economy</module>
-        <module>lil-Progression</module>
         <module>lil-Quests</module>
-        <module>lil-Raiding</module>
+        <module>lil-Factions</module>
         <module>lil-Islands</module>
-        <module>lil-Gui</module>
-        <module>lil-Combat</module>
-        <module>lil-Mining</module>
     </modules>
 
 

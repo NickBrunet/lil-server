@@ -1,0 +1,22 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Scoreboard System,"Design scoreboard layout (kills, souls, coins, level)",100,False,2025-05-14 20:12,
+Scoreboard System,Implement ScoreboardManager with update interval,100,False,2025-05-14 20:26,1
+Scoreboard System,Update scoreboard on level up or stat changes,100,False,2025-05-15 04:43,2
+Scoreboard System,Add toggle for scoreboard visibility,0,False,,2
+Tablist System,Design tablist layout with name prefix and suffix,100,False,2025-05-14 22:29,1
+Tablist System,Add team color formatting for tablist,100,False,2025-05-15 04:43,5
+Tablist System,Include class or role in tablist display,100,False,2025-05-15 08:07,5
+Tablist System,Update tablist dynamically on login/class change,100,False,2025-05-15 08:07,5
+Broadcast System,Add timed broadcasts from config.yml,0,False,,
+Broadcast System,Add broadcast filtering based on world/region,0,False,,9
+Broadcast System,Support color codes and centering in messages,0,False,,9
+Chat Formatting,Add prefix/suffix to player chat messages,100,False,2025-05-14 22:30,5
+Chat Formatting,Add config for chat format string,100,False,2025-05-14 22:30,12
+Chat Formatting,"Add rank prefix (e.g., [Admin], [Player]) to messages",100,False,2025-05-14 22:30,12
+Chat Formatting,"Support soul, coin, and level placeholders in chat",0,False,,12
+Debug & Testing,Test scoreboard accuracy on stat updates,100,False,2025-05-14 22:30,3
+Debug & Testing,Test tablist display across multiple players,100,False,2025-05-15 04:43,8
+Debug & Testing,Verify chat formatting in all cases,100,False,2025-05-14 22:31,13
+Debug & Testing,Verify broadcasts run at correct intervals,0,False,,10
+Polish & Configs,Create Essentials config and reload logic,0,False,,9
+Polish & Configs,Add toggle permissions for staff visibility,0,False,,1

@@ -1,0 +1,4 @@
+name: lil-Profile
+main: com.k9lil.profile.LilProfile
+version: 1.0
+api-version: 1.20

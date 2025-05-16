@@ -1,24 +1,24 @@
 Group,Task,Score,Late,CompletedDate,Prerequisite
-Generator Core System,"Design GeneratorProfile class (tier, interval, owner)",0,False,,
-Generator Core System,Create GeneratorManager to track all active generators,0,False,,1
-Generator Core System,"Define base tier data in config (tick rate, output)",0,False,,
-Generator Core System,Create generator tick loop to emit coins per interval,0,False,,1
-Generator Core System,Log generation output per generator for debugging,0,False,,4
-Placement & Ownership,Create Generator Core item that can be placed as a block,0,False,,
-Placement & Ownership,Track generator ownership on placement,0,False,,6
-Placement & Ownership,Prevent multiple generators per player if limit reached,0,False,,7
-Placement & Ownership,Save generator location and data to file,0,False,,7
-Placement & Ownership,Load generators from storage on server start,0,False,,9
-Placement & Ownership,Handle generator break and refund by owner,0,False,,7
-Coin System,Add PlayerCoins attribute to PlayerProfile,0,False,,6
-Coin System,Implement coin balance getter/setter,0,False,,12
-Coin System,Integrate coin deposits from generator tick,0,False,,4
-Upgrades & Tiers,Implement /upgradegen command to increase tier,0,False,,13
-Upgrades & Tiers,Define upgrade cost formula and tier caps,0,False,,3
-Upgrades & Tiers,Validate coin balance before upgrade,0,False,,13
-Upgrades & Tiers,Update tick speed/output on tier upgrade,0,False,,4
-Upgrades & Tiers,Log successful upgrades for debugging,0,False,,14
-Testing & Polish,Simulate passive income with debug command,0,False,,13
-Testing & Polish,Test generator load/save cycle,0,False,,10
-Testing & Polish,Add config toggle for broadcast generation,0,False,,3
-Testing & Polish,Create /genstatus command to inspect generator internals,0,False,,2
+Generator Core System,"Design GeneratorProfile class (tier, interval, owner)",100,False,2025-05-08 19:35,
+Generator Core System,Create GeneratorManager to track all active generators,100,False,2025-05-08 19:54,1
+Generator Core System,"Define base tier data in config (tick rate, output)",100,False,2025-05-08 19:54,
+Generator Core System,Create generator tick loop to emit coins per interval,100,False,2025-05-08 19:55,1
+Generator Core System,Log generation output per generator for debugging,100,False,2025-05-08 19:56,4
+Placement & Ownership,Create Generator Core item that can be placed as a block,100,False,2025-05-08 20:04,
+Placement & Ownership,Track generator ownership on placement,100,False,2025-05-08 20:53,6
+Placement & Ownership,Prevent multiple generators per player if limit reached,100,False,2025-05-08 20:53,7
+Placement & Ownership,Save generator location and data to file,100,False,2025-05-08 22:21,7
+Placement & Ownership,Load generators from storage on server start,100,False,2025-05-08 22:21,9
+Placement & Ownership,Handle generator break and refund by owner,100,False,2025-05-09 00:03,7
+Coin System,Add PlayerCoins attribute to PlayerProfile,100,False,2025-05-09 00:08,6
+Coin System,Implement coin balance getter/setter,100,False,2025-05-09 00:08,12
+Coin System,Integrate coin deposits from generator tick,100,False,2025-05-09 00:08,4
+Upgrades & Tiers,Implement /upgradegen command to increase tier,100,False,2025-05-09 00:21,13
+Upgrades & Tiers,Define upgrade cost formula and tier caps,100,False,2025-05-09 00:21,3
+Upgrades & Tiers,Validate coin balance before upgrade,100,False,2025-05-09 00:21,13
+Upgrades & Tiers,Update tick speed/output on tier upgrade,100,False,2025-05-09 00:22,4
+Upgrades & Tiers,Log successful upgrades for debugging,100,False,2025-05-09 00:22,14
+Testing & Polish,Simulate passive income with debug command,100,False,2025-05-09 00:22,13
+Testing & Polish,Test generator load/save cycle,100,False,2025-05-09 00:22,10
+Testing & Polish,Add config toggle for broadcast generation,100,False,2025-05-09 00:22,3
+Testing & Polish,Create /genstatus command to inspect generator internals,100,False,2025-05-09 01:05,2

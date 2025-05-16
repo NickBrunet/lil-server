@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Mining System Setup,"Plan mining progression (tiers, rewards, block types)",0,False,,
+Mining System Setup,Design MineZone class to represent mineable areas,0,False,,1
+Mining System Setup,Allow multiple zones with different level requirements,0,False,,2
+Mining System Setup,Add location-based block regeneration system,0,False,,2
+Mining Logic,Track mined blocks and prevent duplicate rewards,0,False,,4
+Mining Logic,Add random ore generation in each zone at intervals,0,False,,2
+Mining Logic,Store mined ore count in PlayerProfile,0,False,,5
+Mining Logic,Reward XP or coins per mined ore based on type,0,False,,5
+Mining Logic,Broadcast rare ore finds globally or locally,0,False,,8
+Mining Tiers,Design tiered pickaxes and their block-breaking speed,0,False,,1
+Mining Tiers,Restrict ores to specific player levels or tools,0,False,,10
+Mining Tiers,Upgrade pickaxes using coins/souls from mining,0,False,,10
+Mining UI,Display mining stats via /mining command,0,False,,7
+Mining UI,Add holograms or signs at zone entrances,0,False,,2
+Mining UI,Create GUI to view mining rewards and upgrade pickaxes,0,False,,13
+Testing & Balance,Test ore regeneration over time under load,0,False,,4
+Testing & Balance,Validate that rewards scale correctly with pickaxe tier,0,False,,8
+Testing & Balance,Ensure players can't bypass zone level requirements,0,False,,3
+Testing & Balance,Add config options for each mine zone,0,False,,2
+Testing & Balance,Log mined block events for analytics/debugging,0,False,,5

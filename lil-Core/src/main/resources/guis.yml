@@ -1,0 +1,25 @@
+menus:
+  menu:
+    type: menu
+    title: "&bMain Menu"
+    size: 27
+
+    items:
+      close:
+        material: BARRIER
+        name: "&cClose Menu"
+        lore:
+          - "&7Click to close"
+        action: close
+
+      info:
+        material: BOOK
+        name: "&eInfo"
+        lore:
+          - "&7View server info"
+        action: command:faction
+
+    slots:
+      11: info
+      15: info
+      13: close

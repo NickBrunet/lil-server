@@ -1,0 +1,19 @@
+name: lil-Generators
+main: com.k9lil.generators.LilGenerator
+version: 1.0
+api-version: 1.20
+depend: [lil-Core, lil-Profile]
+
+commands:
+  debuggens:
+    description: Lists all generators owned by your active profile
+    usage: /debuggens
+  givegen:
+    description: Gives a generator item of the given tier
+    usage: /givegen <tier>
+  generatorsreload:
+    description: Reload generator config
+    usage: /generatorsreload
+  genstatus:
+    description: List of all generators by current active profile
+    usage: /genstatus

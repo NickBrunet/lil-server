@@ -1,8 +1,8 @@
 Group,Task,Score,Late,CompletedDate,Prerequisite
-Soul System,Create PlayerSouls attribute in PlayerProfile,0,False,,
-Soul System,Implement getSouls() and addSouls() with logging,0,False,,1
-Soul System,Add /souls command to view balance,0,False,,2
-Soul System,Add /givesouls <amount> debug command,0,False,,2
+Soul System,Create PlayerSouls attribute in PlayerProfile,100,False,2025-05-10 12:36,
+Soul System,Implement getSouls() and addSouls() with logging,100,False,2025-05-10 12:36,1
+Soul System,Add /souls command to view balance,100,False,2025-05-10 12:36,2
+Soul System,Add /givesouls <amount> debug command,100,False,2025-05-10 12:36,2
 Soul System,Log soul gain events (e.g. kills),0,False,,2
 Soul System,Send message when player earns souls,0,False,,2
 Quest Framework,"Create QuestDefinition model (id, name, condition, reward)",0,False,,

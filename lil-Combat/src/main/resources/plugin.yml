@@ -1,5 +1,12 @@
 name: lil-Combat
-main: com.k9lil.combat.Main
+main: com.k9lil.core.combat.LilCombat
 version: 1.0
 api-version: 1.20
 depend: [lil-Core]
+
+
+commands:
+  activecombatlog:
+    description: (ADMIN ONLY) View all active combat logs
+    usage: /activecombatlog
+    permission: op

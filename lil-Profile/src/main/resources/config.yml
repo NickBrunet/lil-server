@@ -1,0 +1,30 @@
+# RANKS
+ranks:
+  OWNER:
+    prefix: "&c[OWNER] &7"
+    messageColor: "&c"
+    weight: 60
+  MANAGER:
+    prefix: "&c[MANAGER] &7"
+    messageColor: "&c"
+    weight: 50
+  DEV:
+    prefix: "&c[DEV] &7"
+    messageColor: "&c"
+    weight: 40
+  ADMIN:
+    prefix: "&c[ADMIN] &7"
+    messageColor: "&c"
+    weight: 30
+  MOD:
+    prefix: "&e[MOD] &7"
+    messageColor: "&e"
+    weight: 20
+  HELPER:
+    prefix: "&a[HELPER] &7"
+    messageColor: "&a"
+    weight: 10
+  PLAYER:
+    prefix: "&7"
+    messageColor: "&7"
+    weight: 0

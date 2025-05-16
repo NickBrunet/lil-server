@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Mob System Design,"Design mob categories (easy, rare, elite)",0,False,,
+Mob System Design,Define loot tables for each mob category,0,False,,1
+Mob System Design,"Define stats: health, damage, effects, movement",0,False,,1
+Mob Spawning,Create MobSpawner class to manage active mobs,0,False,,1
+Mob Spawning,Add random spawn scheduler across map zones,0,False,,4
+Mob Spawning,Blacklist spawn regions like player islands,0,False,,5
+Mob Spawning,Support NBT metadata or persistent entity tags,0,False,,4
+Mob Behavior,"Give mobs AI goals (follow, attack, patrol)",0,False,,3
+Mob Behavior,"Add mob abilities (e.g., poison hit, leap, fireball)",0,False,,8
+Mob Behavior,Make elite mobs immune to knockback or potion effects,0,False,,1
+Loot System,Implement custom drops and coin/soul rewards,0,False,,2
+Loot System,Use configurable drop chance per mob type,0,False,,11
+Loot System,Add broadcast for elite or rare mob kills,0,False,,2
+Player Profile,Track mobs killed and loot earned in profile,0,False,,11
+Player Profile,Add stat boosts for killing X elite mobs,0,False,,14
+Commands & Debug,Implement /mobtest to spawn test mob manually,0,False,,4
+Commands & Debug,Log spawn and death events to console,0,False,,4
+Balance & Testing,Test spawn rate over time and per region,0,False,,5
+Balance & Testing,Validate that drops respect config chances,0,False,,11
+Balance & Testing,Verify behavior and pathfinding under load,0,False,,8

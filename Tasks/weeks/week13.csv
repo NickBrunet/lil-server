@@ -1,0 +1,15 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+GUI Setup,Create GUIManager class with static registration and opening,100,False,2025-05-15 23:20,
+GUI Setup,Add GUI base interface for clickable menus,100,False,2025-05-15 23:20,1
+GUI Setup,Implement OpenGUI command for testing GUI opening,100,False,2025-05-15 23:20,1
+GUI Components,Create test GUI with clickable item that closes menu,100,False,2025-05-15 23:20,3
+GUI Components,Support pagination in GUI layout rendering,100,False,2025-05-15 23:20,4
+GUI Components,Add button builder utility for creating clickable items,100,False,2025-05-15 23:21,4
+GUI Components,Register GUI by name and load it from config,100,False,2025-05-15 23:21,1
+GUI Debug,Log GUI open/close events to console for debugging,100,False,2025-05-15 23:21,1
+GUI Debug,Add permission check for opening specific GUIs,0,False,,3
+GUI Debug,Add reload command to refresh GUI config dynamically,100,False,2025-05-15 23:21,7
+GUI Polish,"Support placeholder values (e.g. player name, level) in GUI",100,False,2025-05-15 23:21,5
+GUI Polish,Add support for dynamic item lore and display names,100,False,2025-05-15 23:21,5
+GUI Polish,Clean up null safety and fallback logic in GUI rendering,100,False,2025-05-15 23:21,5
+GUI Polish,Document how to register and open GUIs in plugin wiki,0,False,,5

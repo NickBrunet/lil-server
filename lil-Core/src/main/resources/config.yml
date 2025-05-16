@@ -1,0 +1,37 @@
+debug-mode: true
+
+# PROFILE DEFAULT VALUES
+starting-level: 1
+max-level: 100
+
+starting-xp: 0
+xp-increase: 20
+
+starting-coins: 100
+starting-souls: 5
+
+# TABLIST FORMAT
+tablist:
+  header: "&6Welcome to {serverName}\n&7Profile: {profileId}"
+  footer: "&aSouls: {souls} &8| &eCoins: {coins} &8| &bLevel: {level}"
+
+# SCOREBOARD FORMAT
+scoreboard:
+  enabled: true
+  title: "{serverName}"
+  lines:
+    - "&8&m--+=+--+=+--+=+--"
+    - "&7Profile: &b{profileId}"
+    - "&7Rank&8: {rankPrefix}"
+    - "&1"
+    - "&7Coins: &e{coins}"
+    - "&7Souls: &d{souls}"
+    - "&2"
+    - "&eLevel: &b{level}"
+    - "&7Xp: &e{xpProgress}"
+    - "&8&m--+=+--+=+--+=+--"
+    - "&7{serverIp}"
+
+# CHAT FORMATTING
+chat:
+  format: "{rank}{player}&8: {message}"

@@ -1,4 +1,60 @@
 name: lil-Core
 version: 1.0
-main: com.k9lil.Main
+main: com.k9lil.core.LilCore
 api-version: 1.20
+
+depend: [lil-Profile]
+
+commands:
+#  CONFIG RELOAD
+  corereload:
+    description: (STAFF ONLY) A command to reload lil-Core plugin config.
+    usage: /corereload
+    permission: op
+    permission-message: §cYou don’t have permission to use this.
+#  CONSOLE ONLY COMMANDS
+  createstaffprofile:
+    description: (CONSOLE ONLY) Creates a staff-only player profile
+    usage: /createstaffprofile <player>
+    permission: op
+    permission-message: §cYou don’t have permission to use this.
+#  ADMIN COMMANDS
+  region-cuboid:
+    description: (ADMIN ONLY) Cuboid region management command
+    usage: /region <list|create|remove|pos1|pos2>
+  xp-admin:
+    description: (ADMIN ONLY) command for modifying profile xp
+    usage: /xp-admin <add|set> <player> <amount>
+  level-admin:
+    description: (ADMIN ONLY) command for modifying profile level
+    usage: /level-admin set <player> <level>
+  souls-admin:
+    description: (ADMIN ONLY) command for modifying profile souls
+    usage: /souls-admin <add|set|remove> <player> <amount>
+  rank-admin:
+    description: (ADMIN ONLY) command for modifying profile ranks
+    usage: /rank-admin <set/promote> <player> <rank>
+  opengui:
+    description: (ADMIN ONLY) test command for opening guis
+    usage: /opengui <gui name>
+#  INFORMATION COMMANDS
+  profiles:
+    description: View all your profiles and their ID's
+    usage: /profiles
+  level:
+    description: Shows your current level and XP
+    usage: /level
+  souls:
+    description: View your current soul balance
+    usage: /souls
+  coins:
+    description: View your current coins balance
+    usage: /coins
+  stats:
+    description: View your main profile stats
+    usage: /stats
+#  EFFECT COMMANDS
+  switchprofile:
+    description: Switches a player’s active profile
+    usage: /switchprofile <player> <profileId>
+

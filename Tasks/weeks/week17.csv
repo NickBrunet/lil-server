@@ -1,0 +1,21 @@
+Group,Task,Score,Late,CompletedDate,Prerequisite
+Permissions Design,"Define permission groups (Admin, Mod, Player, Guest)",100,False,2025-05-14 17:13,
+Permissions Design,Design inheritance model for permission tiers,100,False,2025-05-15 08:07,1
+Permissions Design,Create permission node naming convention,100,False,2025-05-14 17:14,1
+PermissionManager,Create PermissionManager class to store player ranks,100,False,2025-05-14 17:13,1
+PermissionManager,Store and load rank data from JSON or config,100,False,2025-05-14 17:13,4
+PermissionManager,Assign default rank to new players,100,False,2025-05-14 17:14,4
+PermissionManager,Provide method to check permission node,100,False,2025-05-14 17:14,4
+Admin Commands,Implement /setrank <player> <rank> command,100,False,2025-05-14 17:14,4
+Admin Commands,Implement /rank <player?> to view current rank,0,False,,8
+Admin Commands,Log changes to rank in console with timestamp,0,False,,8
+Permission Integration,Restrict command access by rank node,100,False,2025-05-14 19:51,4
+Permission Integration,Restrict GUI or item usage by permission node,0,False,,4
+Permission Integration,Add optional integration into chat formatting,100,False,2025-05-14 17:14,4
+Permission Integration,Colorize tablist prefix by rank,100,False,2025-05-15 08:07,5
+Debug & Testing,Test all commands with different rank levels,100,False,2025-05-15 08:07,8
+Debug & Testing,Validate rank persistence across rejoin,100,False,2025-05-14 19:51,5
+Debug & Testing,Test all restricted actions with rank filtering,100,False,2025-05-15 08:07,11
+Polish & Docs,Add rank descriptions and config toggles,0,False,,1
+Polish & Docs,Document all available permission nodes,0,False,,3
+Polish & Docs,Allow reload of rank config without server restart,100,False,2025-05-14 17:15,5

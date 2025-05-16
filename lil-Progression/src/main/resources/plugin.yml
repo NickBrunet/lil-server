@@ -1,5 +1,0 @@
-name: lil-Progression
-main: com.k9lil.progression.Main
-version: 1.0
-api-version: 1.20
-depend: [lil-Core]
