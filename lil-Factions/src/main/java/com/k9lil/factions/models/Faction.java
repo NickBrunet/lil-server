@@ -1,7 +1,7 @@
 package com.k9lil.factions.models;
 
-import com.k9lil.profile.player.*;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 
 import java.util.*;
 
@@ -12,6 +12,11 @@ public class Faction {
 
     private Location home;
     private final Map<String, FactionMember> members; // Keyed by profileId
+
+    private final int baseStrength = 10;
+    private final Set<Claim> claims = new HashSet<>();
+    private final Set<Defense> defenses = new HashSet<>();
+
 
     public Faction(String name) {
         this.id = UUID.randomUUID();
@@ -39,8 +44,8 @@ public class Faction {
         return members;
     }
 
-    public void addMember(PlayerProfile profile, FactionRank rank) {
-        members.put(profile.getProfileId(), new FactionMember(profile, rank));
+    public void addMember(String profileId, UUID playerUUID, FactionRank rank) {
+        members.put(profileId, new FactionMember(profileId, playerUUID, rank));
     }
 
     public void removeMember(String profileId) {
@@ -56,8 +61,44 @@ public class Faction {
         return (member != null) ? member.getRank() : null;
     }
 
-    public PlayerProfile getProfile(String profileId) {
-        FactionMember member = members.get(profileId);
-        return (member != null) ? member.getProfile() : null;
+    public Set<Claim> getClaims() {
+        return claims;
     }
+
+    public Set<Defense> getDefenses() {
+        return defenses;
+    }
+
+    public int getClaimCount() {
+        return claims.size();
+    }
+
+    public boolean hasClaim(Claim chunk) {
+        return claims.contains(chunk);
+    }
+
+    public void addClaim(Claim chunk) { claims.add(chunk); }
+
+    public void removeClaim(Claim chunk) {
+        claims.remove(chunk);
+    }
+
+    public void addDefense(Defense defense) { defenses.add(defense); }
+
+    public void removeDefense(Defense defense) {
+        defenses.remove(defense);
+    }
+
+    public int getTotalStrength() {
+        return baseStrength + getBonusStrength();
+    }
+
+    public int getBaseStrength() {
+        return baseStrength;
+    }
+
+    public int getBonusStrength() {
+        return 0;
+    }
+
 }

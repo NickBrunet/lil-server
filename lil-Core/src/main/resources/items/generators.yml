@@ -1,0 +1,231 @@
+category: generator
+items:
+  # COMMON
+  common_generator_tier_1:
+    material: WHITE_STAINED_GLASS
+    name: "&f&lCOMMON GENERATOR &8[&fT1&8]"
+    production: 10
+    time: 5
+    upgrade_id: common_generator_tier_2
+    upgrade_cost: 100
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  common_generator_tier_2:
+    material: WHITE_WOOL
+    name: "&f&lCOMMON GENERATOR &8[&eT2&8]"
+    production: 20
+    time: 5
+    upgrade_id: common_generator_tier_3
+    upgrade_cost: 250
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  common_generator_tier_3:
+    material: WHITE_TERRACOTTA
+    name: "&f&lCOMMON GENERATOR &8[&6T3&8]"
+    production: 35
+    time: 5
+    upgrade_id: uncommon_generator_tier_1
+    upgrade_cost: 400
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  # UNCOMMON
+  uncommon_generator_tier_1:
+    material: YELLOW_STAINED_GLASS
+    name: "&e&lUNCOMMON GENERATOR &8[&fT1&8]"
+    production: 12
+    time: 5
+    upgrade_id: uncommon_generator_tier_2
+    upgrade_cost: 150
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  uncommon_generator_tier_2:
+    material: YELLOW_WOOL
+    name: "&e&lUNCOMMON GENERATOR &8[&eT2&8]"
+    production: 24
+    time: 5
+    upgrade_id: uncommon_generator_tier_3
+    upgrade_cost: 300
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  uncommon_generator_tier_3:
+    material: YELLOW_TERRACOTTA
+    name: "&e&lUNCOMMON GENERATOR &8[&6T3&8]"
+    production: 42
+    time: 5
+    upgrade_id: rare_generator_tier_1
+    upgrade_cost: 500
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  # RARE
+  rare_generator_tier_1:
+    material: ORANGE_STAINED_GLASS
+    name: "&6&lRARE GENERATOR &8[&fT1&8]"
+    production: 15
+    time: 5
+    upgrade_id: rare_generator_tier_2
+    upgrade_cost: 200
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  rare_generator_tier_2:
+    material: ORANGE_WOOL
+    name: "&6&lRARE GENERATOR &8[&eT2&8]"
+    production: 30
+    time: 5
+    upgrade_id: rare_generator_tier_3
+    upgrade_cost: 400
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  rare_generator_tier_3:
+    material: ORANGE_TERRACOTTA
+    name: "&6&lRARE GENERATOR &8[&6T3&8]"
+    production: 50
+    time: 5
+    upgrade_id: epic_generator_tier_1
+    upgrade_cost: 600
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  # EPIC
+  epic_generator_tier_1:
+    material: RED_STAINED_GLASS
+    name: "&c&lEPIC GENERATOR &8[&fT1&8]"
+    production: 18
+    time: 5
+    upgrade_id: epic_generator_tier_2
+    upgrade_cost: 250
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  epic_generator_tier_2:
+    material: RED_WOOL
+    name: "&c&lEPIC GENERATOR &8[&eT2&8]"
+    production: 36
+    time: 5
+    upgrade_id: epic_generator_tier_3
+    upgrade_cost: 500
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  epic_generator_tier_3:
+    material: RED_TERRACOTTA
+    name: "&c&lEPIC GENERATOR &8[&6T3&8]"
+    production: 60
+    time: 5
+    upgrade_id: legendary_generator_tier_1
+    upgrade_cost: 700
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  # LEGENDARY
+  legendary_generator_tier_1:
+    material: PINK_STAINED_GLASS
+    name: "&d&lLEGENDARY GENERATOR &8[&fT1&8]"
+    production: 20
+    time: 5
+    upgrade_id: legendary_generator_tier_2
+    upgrade_cost: 300
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  legendary_generator_tier_2:
+    material: PINK_WOOL
+    name: "&d&lLEGENDARY GENERATOR &8[&eT2&8]"
+    production: 40
+    time: 5
+    upgrade_id: legendary_generator_tier_3
+    upgrade_cost: 600
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"
+
+  legendary_generator_tier_3:
+    material: PINK_TERRACOTTA
+    name: "&d&lLEGENDARY GENERATOR &8[&6T3&8]"
+    production: 70
+    time: 5
+    upgrade_id: ""
+    upgrade_cost: 0
+    lore:
+      - "&7Produces: &e{production}c&8/&e{time}s"
+      - ""
+      - "&7An automated source of income"
+      - "&7that runs while online."
+      - ""
+      - "&8Generator"

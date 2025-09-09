@@ -1,0 +1,136 @@
+category: WEAPON
+items:
+  common_longsword:
+    material: WOODEN_SWORD
+    name: "&f&lCOMMON LONGSWORD"
+    type: "longsword"
+    strength: 200
+    downgrade: "common_longsword"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A long sword used to quickly"
+      - "&7slash enemies."
+      - "&ex3 Stats&7 against &f&lCOMMON &7Mobs"
+      - ""
+      - "&e&oBase weapon."
+      - ""
+      - "&8Weapon"
+  common_axer:
+    material: WOODEN_AXE
+    name: "&f&lCOMMON AXER"
+    type: "axer"
+    strength: 300
+    downgrade: "common_axer"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A slow but powerful weapon"
+      - "&7capable of disabling shields."
+      - "&ex3 Stats&7 against &f&lCOMMON &7Mobs"
+      - ""
+      - "&e&oBase weapon."
+      - ""
+      - "&8Weapon"
+  uncommon_longsword:
+    material: STONE_SWORD
+    name: "&e&lUNCOMMON LONGSWORD"
+    type: "longsword"
+    strength: 220
+    downgrade: "common_longsword"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A long sword used to quickly"
+      - "&7slash enemies."
+      - "&ex3 Stats&7 against &e&lUNCOMMON &7Mobs"
+      - ""
+      - "&c&oDowngrade weapon on death."
+      - "&c&oOccurs on weapons in hotbar."
+      - ""
+      - "&8Weapon"
+  uncommon_axer:
+    material: STONE_AXE
+    name: "&e&lUNCOMMON AXER"
+    type: "axer"
+    strength: 330
+    downgrade: "common_axer"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A slow but powerful weapon"
+      - "&7capable of disabling shields."
+      - "&ex3 Stats&7 against &e&lUNCOMMON &7Mobs"
+      - ""
+      - "&c&oDowngrade weapon on death."
+      - "&c&oOccurs on weapons in hotbar."
+      - ""
+      - "&8Weapon"
+  rare_longsword:
+    material: IRON_SWORD
+    name: "&6&lRARE LONGSWORD"
+    type: "longsword"
+    strength: 240
+    downgrade: "uncommon_longsword"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A long sword used to quickly"
+      - "&7slash enemies."
+      - "&ex3 Stats&7 against &6&lRARE &7Mobs"
+      - ""
+      - "&c&oDowngrade weapon on death."
+      - "&c&oOccurs on weapons in hotbar."
+      - ""
+      - "&8Weapon"
+  rare_axer:
+    material: IRON_AXE
+    name: "&6&lRARE AXER"
+    type: "axer"
+    strength: 360
+    downgrade: "uncommon_axer"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A slow but powerful weapon"
+      - "&7capable of disabling shields."
+      - "&ex3 Stats&7 against &6&lRARE &7Mobs"
+      - ""
+      - "&c&oDowngrade weapon on death."
+      - "&c&oOccurs on weapons in hotbar."
+      - ""
+      - "&8Weapon"
+  epic_longsword:
+    material: DIAMOND_SWORD
+    name: "&c&lEPIC LONGSWORD"
+    type: "longsword"
+    strength: 260
+    downgrade: "rare_longsword"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A long sword used to quickly"
+      - "&7slash enemies."
+      - "&ex3 Stats&7 against &c&lEPIC &7Mobs"
+      - ""
+      - "&c&oDowngrade weapon on death."
+      - "&c&oOccurs on weapons in hotbar."
+      - ""
+      - "&8Weapon"
+  epic_axer:
+    material: DIAMOND_AXE
+    name: "&c&lEPIC AXER"
+    type: "axer"
+    strength: 420
+    downgrade: "rare_axer"
+    lore:
+      - "&7Strength: &c+{strength}"
+      - ""
+      - "&7A slow but powerful weapon"
+      - "&7capable of disabling shields."
+      - "&ex3 Stats&7 against &c&lEPIC &7Mobs"
+      - ""
+      - "&c&oDowngrade weapon on death."
+      - "&c&oOccurs on weapons in hotbar."
+      - ""
+      - "&8Weapon"

@@ -1,8 +1,9 @@
 package com.k9lil.factions.commands;
 
-import com.k9lil.core.utils.ColorText;
+import com.k9lil.core.utils.ColorUtil;
 import com.k9lil.factions.LilFactions;
 import com.k9lil.factions.managers.FactionManager;
+import com.k9lil.factions.models.Claim;
 import com.k9lil.factions.models.Faction;
 import com.k9lil.factions.models.FactionMember;
 import com.k9lil.factions.models.FactionRank;
@@ -10,11 +11,13 @@ import com.k9lil.profile.player.*;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
 import org.bukkit.command.*;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 
 public class FactionCommand implements CommandExecutor {
@@ -48,7 +51,21 @@ public class FactionCommand implements CommandExecutor {
         }
 
         if (args.length == 0) {
-            sendFactionMessage(sender, "&e/faction <create|invite|join|leave|kick|promote|demote|disband|list|info>");
+            sendFactionMessage(sender, "&7Usages:");
+            sendMessage(sender, "&8- &e/faction create <faction name>");
+            sendMessage(sender, "&8- &e/faction invite <player>");
+            sendMessage(sender, "&8- &e/faction join <faction name>");
+            sendMessage(sender, "&8- &e/faction leave");
+            sendMessage(sender, "&8- &e/faction kick <member>");
+            sendMessage(sender, "&8- &e/faction promote <member>");
+            sendMessage(sender, "&8- &e/faction demote <member>");
+            sendMessage(sender, "&8- &e/faction disband");
+            sendMessage(sender, "&8- &e/faction list");
+            sendMessage(sender, "&8- &e/faction info <faction name>");
+            sendMessage(sender, "&8- &e/faction claim &7# current location");
+            sendMessage(sender, "&8- &e/faction unclaim &7# current location");
+            sendMessage(sender, "&8- &e/faction claims");
+            sendMessage(sender, "&8- &e/faction raid <faction name>");
             return true;
         }
 
@@ -65,6 +82,10 @@ public class FactionCommand implements CommandExecutor {
             case "disband" -> handleDisband(player, profile);
             case "list" -> handleList(player);
             case "info" -> handleInfo(player, args);
+            case "claim" -> handleClaim(player, profile, args);
+            case "unclaim" -> handleUnclaim(player, profile, args);
+            case "claims" -> handleClaims(player, profile, args);
+            case "raid" -> handleRaid(player, profile, args);
             default -> sendFactionMessage(sender, "&eUnknown subcommand.");
         }
 
@@ -149,15 +170,14 @@ public class FactionCommand implements CommandExecutor {
 
         // Notify faction members
         for (FactionMember member : faction.getMembers().values()) {
-            PlayerProfile prof = member.getProfile();
-            Player p = Bukkit.getPlayer(prof.getUuid());
+            Player p = Bukkit.getPlayer(member.getPlayerUUID());
             if (p != null) {
                 sendFactionMessage(p, inviterProfile.getPlayer().getName() + " &7has invited &b" + target.getName() + " &7to the faction.");
             }
         }
 
         // Send clickable invite message to target
-        TextComponent msg = new TextComponent(ColorText.format(plugin.getFactionPrefix() + "&eYou have been invited to join faction &c" + faction.getName() + " &eby &c" + player.getName() + " &8[&a&lJOIN&8]"));
+        TextComponent msg = new TextComponent(ColorUtil.format(plugin.getFactionPrefix() + "&eYou have been invited to join faction &c" + faction.getName() + " &eby &c" + player.getName() + " &8[&a&lJOIN&8]"));
         msg.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/faction join " + faction.getName()));
 
         target.spigot().sendMessage(msg);
@@ -189,12 +209,12 @@ public class FactionCommand implements CommandExecutor {
             return;
         }
 
-        factionManager.addMemberToFaction(profile, faction, FactionRank.MEMBER);
+        factionManager.addMemberToFaction(profile.getProfileId(), player.getUniqueId(), faction, FactionRank.MEMBER);
         pendingInvites.remove(profileId);
 
         // Notify faction
         for (FactionMember member : faction.getMembers().values()) {
-            Player p = Bukkit.getPlayer(member.getProfile().getUuid());
+            Player p = Bukkit.getPlayer(member.getPlayerUUID());
             if (p != null) {
                 sendFactionMessage(p, "&c" + player.getName() + " &ehas joined the faction!");
             }
@@ -216,7 +236,7 @@ public class FactionCommand implements CommandExecutor {
             return;
         }
 
-        factionManager.removeMemberFromFaction(profile);
+        factionManager.removeMemberFromFaction(profile.getProfileId());
         sendFactionMessage(player, "&eYou have left faction &c" + faction.getName());
     }
 
@@ -270,11 +290,11 @@ public class FactionCommand implements CommandExecutor {
         }
 
         // Remove member
-        factionManager.removeMemberFromFaction(targetProfile);
+        factionManager.removeMemberFromFaction(targetProfile.getProfileId());
 
         // Notify online members
         for (FactionMember member : faction.getMembers().values()) {
-            Player p = Bukkit.getPlayer(member.getProfile().getUuid());
+            Player p = Bukkit.getPlayer(member.getPlayerUUID());
             if (p != null) {
                 sendFactionMessage(p, "&c" + targetProfile.getPlayer().getName() + "&e has been kicked by &c" + kickerProfile.getPlayer().getName());
             }
@@ -315,15 +335,16 @@ public class FactionCommand implements CommandExecutor {
         // Else: ask to confirm
         disbandConfirm.put(profileId, System.currentTimeMillis());
         sendFactionMessage(player, "&7Confirm Disband:");
-        player.sendMessage(ColorText.format("&8- &eAre you sure you want to disband your faction?"));
-        player.sendMessage(ColorText.format("&8- &eType &c/faction disband &eagain within &c10 seconds &eto confirm."));
+        sendMessage(player, ("&8- &eAre you sure you want to disband your faction?"));
+        sendMessage(player, ("&8- &eType &c/faction disband &eagain within &c10 seconds &eto confirm."));
     }
 
 
     private void handleList(Player player) {
-        sendFactionMessage(player, "&7List of factions:");
+        sendFactionMessage(player, "");
+        sendMessage(player, "&7List of factions:");
         for (Faction faction : factionManager.getAllFactions()) {
-            player.sendMessage(ColorText.format("&8- &e" + faction.getName()));
+            sendMessage(player, ("&8- &e" + faction.getName()));
         }
     }
 
@@ -340,11 +361,16 @@ public class FactionCommand implements CommandExecutor {
             return;
         }
 
-        sendFactionMessage(player, "\n&7Faction Info: &e" + faction.getName());
+        sendFactionMessage(player, "&7Faction Info: &e" + faction.getName());
+        sendMessage(player, "&8- &eStats:");
+        sendMessage(player, "&8- &7Strength&8: &c" + faction.getTotalStrength());
+        sendMessage(player, "&8- &7Claims&8: &e" + faction.getClaimCount());
+        sendMessage(player, "&8- &eMembers:");
         for (var member : faction.getMembers().values()) {
-            String memberPrefix = member.getProfile().getRank().getPrefix();
-            String memberName = member.getProfile().getPlayer() == null ? member.getProfile().getOfflinePlayer().getName() : member.getProfile().getPlayer().getName();
-            player.sendMessage(ColorText.format("&8- &7" + memberPrefix + memberName + "&8:&e" + member.getProfile().getProfileId() + " &8(&a" + member.getRank() + "&8)"));
+            String memberName = Bukkit.getPlayer(member.getPlayerUUID()).getName();
+            memberName = memberName == null ? Bukkit.getOfflinePlayer(member.getPlayerUUID()).getName() : memberName ;
+
+            sendMessage(player, ("&8- &7" + memberName + " &8(&a&l" + member.getRank() + "&8)"));
         }
     }
 
@@ -454,13 +480,210 @@ public class FactionCommand implements CommandExecutor {
         sendFactionMessage(sender, "&eDemoted &c" + targetProfile.getPlayer().getName() + " &eto &c" + next);
     }
 
+    private void handleClaim(Player player, PlayerProfile profile, String[] args) {
+        Faction faction = factionManager.getFactionByProfile(profile.getProfileId());
+        if (faction == null) {
+            sendFactionMessage(player, "&eYou are not in a faction.");
+            return;
+        }
+
+        FactionRank rank = faction.getRank(profile.getProfileId());
+        if (rank != FactionRank.LEADER && rank != FactionRank.TRUSTED) {
+            sendFactionMessage(player, "&eOnly leaders or trusted members can claim land.");
+            return;
+        }
+
+        Chunk chunk = player.getLocation().getChunk();
+
+        // Check if already claimed
+        Faction owner = factionManager.getClaimAssistant().getOwner(chunk);
+        if (owner == null) { } // means chunk is unclaimed so skip next checks due to null exception
+        else if (!owner.equals(faction)) {
+            sendFactionMessage(player, "&eThis chunk is already claimed by &c" + owner.getName());
+            return;
+        }
+        else if (owner.equals(faction)){
+            sendFactionMessage(player, "&eYour faction already owns this chunk!");
+            return;
+        }
+
+        // Check strength
+        int claimCost = plugin.getClaimCost();
+        int claimCount = faction.getClaimCount();
+        int totalStrength = faction.getTotalStrength();
+        if (totalStrength < (claimCount + 1) * claimCost) {
+            sendFactionMessage(player, "&eNot enough strength to claim this chunk.");
+            sendMessage(player, "&8- &7Requires: &c" + ((claimCount + 1) * claimCost));
+            sendMessage(player, "&8- &7Have: &a" + totalStrength);
+            return;
+        }
+
+        // Attempt claim
+        boolean success = factionManager.claimChunk(faction, chunk);
+        if (!success) {
+            sendFactionMessage(player, "&eFailed to claim the chunk for unknown reason.");
+            return;
+        }
+
+        for (var member : faction.getMembers().values()) {
+            Player memberP = Bukkit.getPlayer(member.getPlayerUUID());
+            if (memberP == null) continue;
+            sendFactionMessage(memberP, "&eChunk &ax: " + chunk.getX() + ", z: " + chunk.getZ() + " &eclaimed &asuccessfully.");
+        }
+    }
+
+    private void handleUnclaim(Player player, PlayerProfile profile, String[] args) {
+        Faction faction = factionManager.getFactionByProfile(profile.getProfileId());
+        if (faction == null) {
+            sendFactionMessage(player, "&eYou are not in a faction.");
+            return;
+        }
+
+        FactionRank rank = faction.getRank(profile.getProfileId());
+        if (rank != FactionRank.LEADER && rank != FactionRank.TRUSTED) {
+            sendFactionMessage(player, "&eOnly leaders or trusted members can unclaim land.");
+            return;
+        }
+
+        Chunk chunk = player.getLocation().getChunk();
+
+        // Check owner
+        Faction owner = factionManager.getClaimAssistant().getOwner(chunk);
+        if (owner == null) {
+            sendFactionMessage(player, "&eThis chunk is not claimed by any faction.");
+            return;
+        }
+        if (!owner.equals(faction)) {
+            sendFactionMessage(player, "&eThis chunk is claimed by &c" + owner.getName() + "&e. You cannot unclaim it.");
+            return;
+        }
+
+        // Attempt unclaim
+        boolean success = factionManager.unclaimChunk(faction, chunk);
+        if (!success) {
+            sendFactionMessage(player, "&cFailed &eto unclaim the chunk for unknown reason.");
+            return;
+        }
+
+        sendFactionMessage(player, "&eChunk unclaimed &asuccessfully.");
+    }
+
+    private void handleClaims(Player player, PlayerProfile profile, String[] args) {
+        Faction targetFaction;
+
+        // Check if a faction name was provided
+        if (args.length >= 2) {
+            String factionName = args[1];
+            targetFaction = factionManager.getFactionByName(factionName);
+            if (targetFaction == null) {
+                sendFactionMessage(player, "&eNo faction found with name: &c" + factionName);
+                return;
+            }
+        } else {
+            targetFaction = factionManager.getFactionByProfile(profile.getProfileId());
+            if (targetFaction == null) {
+                sendFactionMessage(player, "&eYou are not in a faction.");
+                return;
+            }
+        }
+
+        Set<Claim> claims = targetFaction.getClaims();
+        if (claims.isEmpty()) {
+            sendFactionMessage(player, "&eFaction &c" + targetFaction.getName() + " &ehas not claimed any land.");
+            return;
+        }
+
+        sendFactionMessage(player, "");
+        sendMessage(player, "&7Claims of faction &c" + targetFaction.getName() + " &8(&e" + claims.size() + "&8)");
+
+        Chunk current = player.getLocation().getChunk();
+        for (Claim claim : claims) {
+            String prefix = "";
+            if (claim.matches(current)) {
+                prefix = "&a(You are here) ";
+            }
+            sendMessage(player, "&8- " + prefix + "&7Chunk&8: &ex: " + claim.getX() + " z: " + claim.getZ());
+        }
+    }
+
+    private void handleRaid(Player player, PlayerProfile profile, String[] args) {
+        if (args.length < 2) {
+            sendFactionMessage(player, "&eUsage: /faction raid <faction>");
+            return;
+        }
+
+        Faction attacker = factionManager.getFactionByProfile(profile.getProfileId());
+        if (attacker == null) {
+            sendFactionMessage(player, "&eYou are not in a faction.");
+            return;
+        }
+
+        if (attacker.getRank(profile.getProfileId()) != FactionRank.LEADER) {
+            sendFactionMessage(player, "&eOnly faction leaders can initiate raids.");
+            return;
+        }
+
+        String targetName = args[1];
+        Faction victim = factionManager.getFactionByName(targetName);
+
+        if (victim == null) {
+            sendFactionMessage(player, "&cNo faction found with that name.");
+            return;
+        }
+
+        if (attacker.equals(victim)) {
+            sendFactionMessage(player, "&eYou cannot raid your own faction.");
+            return;
+        }
+
+        if (factionManager.getRaidAssistant().isFactionInRaid(attacker.getId())) {
+            sendFactionMessage(player, "&cYour faction is already involved in a raid.");
+            return;
+        }
+
+        if (factionManager.getRaidAssistant().isFactionInRaid(victim.getId())) {
+            sendFactionMessage(player, "&cThe target faction is currently in a raid.");
+            return;
+        }
+
+        long raidDuration = plugin.getRaidDurationMillis(); // e.g. 5 minutes = 300_000L
+        long raidCooldown = plugin.getRaidCooldownMillis(); // e.g. 10 minutes = 600_000L
+
+        if (factionManager.getRaidAssistant().isFactionInCooldown(attacker.getId())) {
+            long remaining = factionManager.getRaidAssistant().getCooldownRemainingMillis(attacker.getId());
+            long minutes = (remaining + 59999) / 60000; // round up to nearest minute
+            sendFactionMessage(player, "&7You must wait &c" + minutes + " minute(s) &7before starting another raid.");
+            return;
+        }
+
+        boolean started = factionManager.getRaidAssistant().startRaid(attacker.getId(), victim.getId(), raidDuration, raidCooldown);
+        if (!started) {
+            sendFactionMessage(player, "&cFailed to start raid due to an internal error.");
+            return;
+        }
+
+        for (FactionMember member : attacker.getMembers().values()) {
+            Player p = Bukkit.getPlayer(member.getPlayerUUID());
+            if (p != null) sendFactionMessage(p, "&cRaid started! &7You have begun raiding &c" + victim.getName());
+        }
+
+        for (FactionMember member : victim.getMembers().values()) {
+            Player p = Bukkit.getPlayer(member.getPlayerUUID());
+            if (p != null) sendFactionMessage(p, "&cRaid started! &7your faction is being raided by &c" + attacker.getName() + "!");
+        }
+    }
+
+
 
 
     // == HELPER METHODS ==
 
     private void sendFactionMessage(CommandSender sender, String message) {
-        String formatted = ColorText.format(plugin.getFactionPrefix() + message);
-        sender.sendMessage(formatted);
+        plugin.sendFactionMessage(sender, message);
+    }
+
+    private void sendMessage(CommandSender sender, String message){
+        plugin.sendMessage(sender, message);
     }
 
 

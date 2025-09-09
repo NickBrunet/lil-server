@@ -67,14 +67,11 @@ public class ProfileManager {
 
     // == CREATE STAFF PROFILE (CONSOLE ONLY) ==
     public boolean createStaffProfile(UUID uuid) {
-        PlayerProfile staffProfile = fileHandler.load(uuid, "staff");
+        String staffProfileId = fileHandler.getStaffProfileId(uuid);
 
-        // If it already exists, don't overwrite
-        if (!staffProfile.getProfileId().equalsIgnoreCase("staff")) {
-            staffProfile.setProfileId("staff");
-            // set default staff rank to helper
-            staffProfile.setRank(rankManager.getRank("HELPER"));
-            fileHandler.save(staffProfile);
+        // make sure they don't have a staff profile already
+        if (staffProfileId == null) {
+            fileHandler.createAndSaveNewProfile(uuid, staffProfileId, "HELPER");
             return true;
         }
         return false;
@@ -107,6 +104,8 @@ public class ProfileManager {
     public PlayerProfile getActiveProfile(String profileId) {
         return profileFromId(profileId);
     }
+    public boolean isActiveProfile(UUID uuid){ return activeProfiles.get(uuid) != null; }
+    public boolean isActiveProfile(String profileId){ return profileFromId(profileId) != null; }
     public List<String> getProfileIds(UUID uuid) {
         return fileHandler.getProfileIds(uuid);
     }

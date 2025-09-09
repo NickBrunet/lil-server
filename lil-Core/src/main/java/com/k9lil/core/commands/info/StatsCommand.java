@@ -34,7 +34,6 @@ public class StatsCommand implements CommandExecutor {
         player.sendMessage("§6⛃ Coins: §e" + profile.getCoins());
         player.sendMessage("§cKills: §f" + profile.getKills());
         player.sendMessage("§cDeaths: §f" + profile.getDeaths());
-        player.sendMessage("§aGenerators Placed: §f" + profile.getPlacedGenerators());
         player.sendMessage("§8§m----------------------------");
 
         return true;

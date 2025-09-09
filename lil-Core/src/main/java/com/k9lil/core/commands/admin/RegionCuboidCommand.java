@@ -1,9 +1,10 @@
 package com.k9lil.core.commands.admin;
 
+import com.k9lil.core.LilCore;
 import com.k9lil.core.region.Region;
 import com.k9lil.core.region.RegionCuboid;
 import com.k9lil.core.region.RegionManager;
-import com.k9lil.core.utils.ColorText;
+import com.k9lil.core.utils.ColorUtil;
 import com.k9lil.profile.player.*;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -14,15 +15,17 @@ import java.util.*;
 
 public class RegionCuboidCommand implements CommandExecutor {
 
+    private final LilCore plugin;
     private final ProfileManager profileManager;
     private final RegionManager regionManager;
     private final String rankId;
     private final Map<UUID, Location> pos1 = new HashMap<>();
     private final Map<UUID, Location> pos2 = new HashMap<>();
 
-    public RegionCuboidCommand(ProfileManager profileManager, RegionManager regionManager, String rankId) {
-        this.profileManager = profileManager;
-        this.regionManager = regionManager;
+    public RegionCuboidCommand(LilCore plugin, String rankId) {
+        this.plugin = plugin;
+        this.profileManager = plugin.getProfileManager();
+        this.regionManager = plugin.getRegionManager();
         this.rankId = rankId;
     }
 
@@ -34,7 +37,7 @@ public class RegionCuboidCommand implements CommandExecutor {
         }
 
         if (!profileManager.hasRank(player, rankId)) {
-            player.sendMessage(ColorText.format("&cYou must be " + rankId + " or higher to use this command."));
+            player.sendMessage(ColorUtil.format("&cYou must be " + rankId + " or higher to use this command."));
             return true;
         }
 

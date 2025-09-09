@@ -1,7 +1,8 @@
 package com.k9lil.core.commands.admin;
 
+import com.k9lil.core.LilCore;
 import com.k9lil.profile.utils.LevelingFormula;
-import com.k9lil.core.utils.ColorText;
+import com.k9lil.core.utils.ColorUtil;
 import com.k9lil.profile.player.*;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -12,11 +13,13 @@ import org.bukkit.entity.Player;
 
 public class LevelAdminCommand implements CommandExecutor {
 
+    private final LilCore plugin;
     private final ProfileManager profileManager;
     private final String rankId;
 
-    public LevelAdminCommand(ProfileManager profileManager, String rankId) {
-        this.profileManager = profileManager;
+    public LevelAdminCommand(LilCore plugin, String rankId) {
+        this.plugin = plugin;
+        this.profileManager = plugin.getProfileManager();
         this.rankId = rankId;
     }
 
@@ -25,7 +28,7 @@ public class LevelAdminCommand implements CommandExecutor {
         Player player = (Player) sender;
 
         if (!profileManager.hasRank(player, rankId)) {
-            player.sendMessage(ColorText.format("&cYou must be " + rankId + " or higher to use this command."));
+            player.sendMessage(ColorUtil.format("&cYou must be " + rankId + " or higher to use this command."));
             return true;
         }
 

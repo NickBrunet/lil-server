@@ -4,6 +4,7 @@ main: com.k9lil.core.LilCore
 api-version: 1.20
 
 depend: [lil-Profile]
+softdepend: [WorldEdit]
 
 commands:
 #  CONFIG RELOAD
@@ -19,6 +20,15 @@ commands:
     permission: op
     permission-message: §cYou don’t have permission to use this.
 #  ADMIN COMMANDS
+  display-admin:
+    description: Admin command for managing fancy text displays.
+    usage: /display-admin <create|remove|...>
+  map-admin:
+    description: Generates structures on a grid
+    usage: /<command> generate <grid size> <layers>
+  item-admin:
+    description: (ADMIN ONLY) command for giving and listing custom items
+    usage: /item-admin <give|list> <player> <item-id> <amount>
   region-cuboid:
     description: (ADMIN ONLY) Cuboid region management command
     usage: /region <list|create|remove|pos1|pos2>
@@ -54,6 +64,12 @@ commands:
     description: View your main profile stats
     usage: /stats
 #  EFFECT COMMANDS
+  spawn:
+    description: Teleport to the main spawn location.
+    usage: /spawn
+  map:
+    description: Teleport to a random location in the generator map.
+    usage: /map teleport
   switchprofile:
     description: Switches a player’s active profile
     usage: /switchprofile <player> <profileId>

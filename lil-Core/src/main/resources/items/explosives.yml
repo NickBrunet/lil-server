@@ -1,0 +1,62 @@
+category: explosive
+items:
+  common_explosive:
+    material: WHITE_CANDLE
+    name: "&f&lCOMMON EXPLOSIVE"
+    damage: 20
+    radius: 2.5
+    lore:
+      - "&7Damage: &c-❤{damage}"
+      - ""
+      - "&7Used to damage defense blocks"
+      - "&7to infiltrate enemy claims."
+      - ""
+      - "&8Explosive"
+  uncommon_explosive:
+    material: YELLOW_CANDLE
+    name: "&e&lUNCOMMON EXPLOSIVE"
+    damage: 20
+    radius: 2.5
+    lore:
+      - "&7Damage: &c-❤{damage}"
+      - ""
+      - "&7Used to damage defense blocks"
+      - "&7to infiltrate enemy claims."
+      - ""
+      - "&8Explosive"
+  rare_explosive:
+    material: ORANGE_CANDLE
+    name: "&6&lRARE EXPLOSIVE"
+    damage: 20
+    radius: 2.5
+    lore:
+      - "&7Damage: &c-❤{damage}"
+      - ""
+      - "&7Used to damage defense blocks"
+      - "&7to infiltrate enemy claims."
+      - ""
+      - "&8Explosive"
+  epic_explosive:
+    material: RED_CANDLE
+    name: "&c&lEPIC EXPLOSIVE"
+    damage: 20
+    radius: 2.5
+    lore:
+      - "&7Damage: &c-❤{damage}"
+      - ""
+      - "&7Used to damage defense blocks"
+      - "&7to infiltrate enemy claims."
+      - ""
+      - "&8Explosive"
+  legendary_explosive:
+    material: PINK_CANDLE
+    name: "&d&lLEGENDARY EXPLOSIVE"
+    damage: 20
+    radius: 2.5
+    lore:
+      - "&7Damage: &c-❤{damage}"
+      - ""
+      - "&7Used to damage defense blocks"
+      - "&7to infiltrate enemy claims."
+      - ""
+      - "&8Explosive"

@@ -1,5 +1,5 @@
 name: lil-Mining
-main: com.k9lil.generator.mining.Main
+main: com.k9lil.core.mining.Main
 version: 1.0
 api-version: 1.20
 depend: [lil-Core]

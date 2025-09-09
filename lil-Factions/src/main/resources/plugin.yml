@@ -2,7 +2,7 @@ name: lil-Factions
 main: com.k9lil.factions.LilFactions
 version: 1.0
 api-version: 1.20
-depend: [lil-Profile, lil-Core]
+depend: [lil-Profile, lil-Core, lil-Generators]
 
 commands:
   faction:

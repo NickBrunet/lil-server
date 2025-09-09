@@ -128,18 +128,27 @@ def generate_world():
 		for y, structure_name in enumerate(chunk["layers"]):
 			if not structure_name or structure_name not in structure_mesh_cache:
 				continue
-			pos_offset = Vec3(x * 10 * scale, y * 10 * scale, z * 10 * scale)
+
+			rotation = chunk["rotations"][y]
+			base_offset = Vec3(x * 10 * scale, y * 10 * scale, z * 10 * scale)
+			pos_offset = adjust_offset_for_rotation(base_offset, rotation, structure_size=10 * scale)
 
 			mesh = structure_mesh_cache[structure_name]
-			# Transform and accumulate mesh data
+
+			# Mesh center is used for correct rotation around the local origin
+			center = mesh.bounds.center if hasattr(mesh, 'bounds') else Vec3(0, 0, 0)
+
 			for v in mesh.vertices:
-				merged_vertices.append(v + pos_offset)
+				local = v - center
+				rotated = apply_rotation(local, rotation)
+				merged_vertices.append(rotated + center + pos_offset)
 
 			merged_uvs.extend(mesh.uvs)
 			merged_colors.extend(mesh.colors)
 			merged_tris.extend([t + vertex_offset for t in mesh.triangles])
 			vertex_offset += len(mesh.vertices)
 			structure_count += 1
+
 
 	# Build and display merged mesh
 	combined_mesh = Mesh(
@@ -165,7 +174,34 @@ def generate_world():
 
 	editor_camera = EditorCamera()
 	editor_camera.position = Vec3(map_center_x, camera_height, map_center_z + 10)
+	editor_camera.movement_speed = 100  # or 50, or whatever feels right
+	editor_camera.shift_multiplier = 100
 	editor_camera.look_at(Vec3(map_center_x, 0, map_center_z))
+
+def apply_rotation(vec, degrees):
+	# Rotate around Y axis only
+	rad = math.radians(degrees)
+	sin_r = math.sin(rad)
+	cos_r = math.cos(rad)
+	
+	x = vec.x
+	z = vec.z
+	
+	# Y stays the same
+	return Vec3(
+		x * cos_r - z * sin_r,
+		vec.y,
+		x * sin_r + z * cos_r
+	)
+
+def adjust_offset_for_rotation(pos_offset, rotation_degrees, structure_size=10):
+	if rotation_degrees == 90:
+		return pos_offset + Vec3(structure_size, 0, 0)
+	elif rotation_degrees == 180:
+		return pos_offset + Vec3(structure_size, 0, structure_size)
+	elif rotation_degrees == 270:
+		return pos_offset + Vec3(0, 0, structure_size)
+	return pos_offset
 
 
 # === UI ===
@@ -197,6 +233,7 @@ block_count_text = Text(text="Structures: 0", position=(panel_x, ui_top - ui_spa
 	scale=ui_scale * 0.9, color=color.white, origin=(0, 0.5))
 progress_text = Text(text="", position=(panel_x, ui_top - ui_spacing * 3.4),
 	scale=ui_scale * 0.9, color=color.white, origin=(0, 0.5))
+
 
 def input(key):
 	if key == 'left mouse down' and generate_button.hovered:

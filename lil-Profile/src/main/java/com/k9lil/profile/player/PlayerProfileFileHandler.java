@@ -2,6 +2,8 @@ package com.k9lil.profile.player;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.k9lil.profile.events.*;
 import com.k9lil.profile.permissions.*;
 import com.k9lil.profile.LilProfile;
@@ -14,8 +16,9 @@ import java.util.*;
 public class PlayerProfileFileHandler {
 
     // == ATTRIBUTES ==
+    private final LilProfile plugin;
     private final RankManager rankManager;
-    private final JavaPlugin plugin;
+    private final ProfileManager profileManager;
     private final File dataRoot;
     private final Gson gson;
 
@@ -23,6 +26,8 @@ public class PlayerProfileFileHandler {
     public PlayerProfileFileHandler(LilProfile plugin) {
         this.plugin = plugin;
         this.rankManager = plugin.getRankManager();
+        this.profileManager = plugin.getProfileManager();
+
         this.dataRoot = new File(plugin.getDataFolder(), "data/player-profiles");
         if (!dataRoot.exists()) dataRoot.mkdirs();
         this.gson = new GsonBuilder().setPrettyPrinting().create();
@@ -84,11 +89,10 @@ public class PlayerProfileFileHandler {
     // == SAVE PROFILE ==
     public void save(PlayerProfile profile) {
 
-        File playerFolder = new File(dataRoot, profile.getUuid().toString());
+        File playerFolder = new File(dataRoot, profile.getUUID().toString());
         if (!playerFolder.exists()) playerFolder.mkdirs();
 
         String profileId = profile.getProfileId();
-        if (profile.isStaff()) profileId = "staff"; // Enforce staff profile filename if applicable
 
         File file = new File(playerFolder, "profile-" + profileId + ".json");
 
@@ -96,6 +100,8 @@ public class PlayerProfileFileHandler {
             gson.toJson(profile, writer);
 
             plugin.getLogger().info("[SAVE] " + profileSummary(profile));
+
+            Bukkit.getPluginManager().callEvent(new ProfileSaveEvent(profile));
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -121,7 +127,7 @@ public class PlayerProfileFileHandler {
         }
     }
 
-    private PlayerProfile createAndSaveNewProfile(UUID uuid, String profileId, String rankId) {
+    public PlayerProfile createAndSaveNewProfile(UUID uuid, String profileId, String rankId) {
         PlayerProfile profile = createDefaultProfile(uuid, profileId, rankId);
 
         plugin.getLogger().info("[CREATE] " + profileSummary(profile));
@@ -146,7 +152,7 @@ public class PlayerProfileFileHandler {
     }
 
     private String generateRandomProfileId() {
-        return "main";
+        return UUID.randomUUID().toString().substring(0, 11).replaceAll("-", "");
     }
 
     private UUID extractUUID(File file) {
@@ -165,12 +171,45 @@ public class PlayerProfileFileHandler {
         return generateRandomProfileId();
     }
 
+    public String getStaffProfileId(UUID uuid) {
+        File playerFolder = new File(dataRoot, uuid.toString());
+        if (!playerFolder.exists()) return null;
+
+        File[] files = playerFolder.listFiles((dir, name) -> name.startsWith("profile-") && name.endsWith(".json"));
+        if (files == null) return null;
+
+        for (File file : files) {
+            try (Reader reader = new FileReader(file)) {
+                JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+
+                if (!json.has("rank")) continue;
+                JsonObject rankObj = json.getAsJsonObject("rank");
+                if (!rankObj.has("id")) continue;
+
+                String rankId = rankObj.get("id").getAsString();
+                Rank rank = rankManager.getRank(rankId); // use your safe lookup method here
+                if (rank != null && rank.isStaffRank()) {
+                    String fileName = file.getName(); // "profile-abc123.json"
+                    return fileName.substring(8, fileName.length() - 5); // → "abc123"
+                }
+            } catch (Exception e) {
+                plugin.getLogger().warning("Failed to scan profile file: " + file.getName());
+            }
+        }
+
+        return null;
+    }
+
+
+
+
+
     public File getDataFolder() {
         return dataRoot;
     }
 
     private String profileSummary(PlayerProfile profile) {
-        return "Profile '" + profile.getProfileId() + "' for UUID " + profile.getUuid()
+        return "Profile '" + profile.getProfileId() + "' for UUID " + profile.getUUID()
                 + " | Level: " + profile.getLevel()
                 + ", XP: " + profile.getCurrentXP()
                 + ", Coins: " + profile.getCoins()

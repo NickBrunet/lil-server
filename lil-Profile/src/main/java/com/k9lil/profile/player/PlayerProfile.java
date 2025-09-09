@@ -27,14 +27,15 @@ public class PlayerProfile {
     // == STATS ==
     private int kills;
     private int deaths;
+    private double baseStrength = 100;
+    private double baseDefense = 100;
 
     // == STATUS FLAGS ==
     private boolean banned;
 
     // == GENERATOR VALUES ==
     private int placedGenerators;
-    private final int baseMaxGenerators = 5;
-    private final int levelsPerBonusGenerator = 5;
+    private final int baseGenerators = 5;
 
     // == PERMISSION VALUES ==
     private Rank rank;
@@ -65,7 +66,7 @@ public class PlayerProfile {
 
 
     // == GETTERS ==
-    public UUID getUuid() { return uuid; }
+    public UUID getUUID() { return uuid; }
     public Player getPlayer() { return Bukkit.getPlayer(uuid); }
     public OfflinePlayer getOfflinePlayer() { return Bukkit.getOfflinePlayer(uuid); }
     public String getProfileId() { return profileId; }
@@ -76,8 +77,11 @@ public class PlayerProfile {
     public int getSouls() { return souls; }
     public int getKills() { return kills; }
     public int getDeaths() { return deaths; }
-    public int getPlacedGenerators() { return placedGenerators; }
-    public int getMaxGenerators() { return baseMaxGenerators + (int) Math.floor((double) level / levelsPerBonusGenerator); }
+    public double getBaseStrength() { return baseStrength; }
+    public double getBaseDefense() { return baseDefense; }
+    public int getMaxGenerators() {
+        return baseGenerators + (int) Math.floor((double) level / 5);
+    }
     public boolean isBanned() { return banned; }
     public Rank getRank() { return rank; }
 
@@ -90,7 +94,6 @@ public class PlayerProfile {
     public void setSouls(int souls) { this.souls = souls; }
     public void setKills(int kills) { this.kills = kills; }
     public void setDeaths(int deaths) { this.deaths = deaths; }
-    public void setPlacedGenerators(int placedGenerators) { this.placedGenerators = placedGenerators; }
     public void setBanned(boolean banned) { this.banned = banned; }
     public void setRank(Rank rank) {
         // If staff rank can only have dif staff rank,
@@ -101,7 +104,7 @@ public class PlayerProfile {
     }
 
     // == XP HELPERS ==
-    public boolean addXP(int amount, boolean silent) {
+    public boolean addXP(int amount) {
         if (level >= LevelingFormula.getMaxLevel()) {
             currentXP = 0;
             return false;
@@ -122,14 +125,6 @@ public class PlayerProfile {
             Bukkit.getPluginManager().callEvent(new ProfileLevelUpEvent(this, oldLevel, level));
         }
 
-        if (!silent){
-            getPlayer().sendMessage("§aYou gained §e" + amount + " XP§a.");
-
-            if (leveledUp) {
-                getPlayer().sendMessage("§6Level Up! New level: §b" + level);
-            }
-        }
-
         return leveledUp;
     }
 
@@ -143,5 +138,5 @@ public class PlayerProfile {
     }
 
     // == OTHER ==
-    public boolean isStaff(){ return this.rank != null && this.rank.isStaffRank(); }
+    public boolean isStaff(){ return rank.isStaffRank(); }
 }

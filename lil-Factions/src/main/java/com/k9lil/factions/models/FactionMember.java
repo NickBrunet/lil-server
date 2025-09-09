@@ -1,25 +1,19 @@
 package com.k9lil.factions.models;
 
-import com.k9lil.profile.player.*;
+import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
 public class FactionMember {
 
     private final String profileId;
-    private final PlayerProfile profile;
     private final UUID playerUUID;
     private FactionRank rank;
 
-    public FactionMember(PlayerProfile profile, FactionRank rank) {
-        this.profile = profile;
-        this.profileId = profile.getProfileId(); // Must be stable and unique
-        this.playerUUID = profile.getPlayer() == null ? profile.getOfflinePlayer().getUniqueId() : profile.getPlayer().getUniqueId();
+    public FactionMember(String profileId, UUID playerUUID, FactionRank rank) {
+        this.profileId = profileId; // Must be stable and unique
+        this.playerUUID = playerUUID;
         this.rank = rank;
-    }
-
-    public PlayerProfile getProfile() {
-        return profile;
     }
 
     public UUID getPlayerUUID() {

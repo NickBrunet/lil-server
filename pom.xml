@@ -12,12 +12,9 @@
         <module>lil-Profile</module>
         <module>lil-Core</module>
         <module>lil-Generators</module>
-        <module>lil-Gui</module>
-        <module>lil-Combat</module>
         <module>lil-Mining</module>
         <module>lil-Quests</module>
         <module>lil-Factions</module>
-        <module>lil-Islands</module>
     </modules>
 
 

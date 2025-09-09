@@ -1,6 +1,6 @@
 package com.k9lil.core.listeners;
 
-import com.k9lil.core.utils.ChatFormat;
+import com.k9lil.core.utils.ChatUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -9,10 +9,10 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 
 public class ChatListener implements Listener {
 
-    private final ChatFormat chatFormat;
+    private final ChatUtil chatUtil;
 
-    public ChatListener(ChatFormat chatFormat) {
-        this.chatFormat = chatFormat;
+    public ChatListener(ChatUtil chatUtil) {
+        this.chatUtil = chatUtil;
     }
 
     @EventHandler
@@ -22,7 +22,7 @@ public class ChatListener implements Listener {
 
         // format player and message
         Player player = event.getPlayer();
-        String message = chatFormat.format(player, event.getMessage());
+        String message = chatUtil.format(player, event.getMessage());
 
         // Send message to all players (not a broadcast)
         Bukkit.getOnlinePlayers().forEach(p -> p.sendMessage(message));

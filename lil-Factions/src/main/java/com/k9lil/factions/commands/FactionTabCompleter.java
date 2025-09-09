@@ -15,7 +15,7 @@ import java.util.*;
 public class FactionTabCompleter implements TabCompleter {
 
     private static final List<String> SUBCOMMANDS = Arrays.asList(
-            "create", "invite", "join", "kick", "leave", "list", "info", "promote", "demote", "disband"
+            "create", "invite", "join", "kick", "leave", "list", "info", "promote", "demote", "disband", "claim", "unclaim", "claims"
     );
 
     private final LilFactions plugin;
@@ -53,7 +53,7 @@ public class FactionTabCompleter implements TabCompleter {
                 case "join" -> {
                     return filter(getInvitedFaction(player), args[1]);
                 }
-                case "info" -> {
+                case "info", "claims", "raid" -> {
                     return filter(getAllFactionNames(), args[1]);
                 }
             }
@@ -90,7 +90,7 @@ public class FactionTabCompleter implements TabCompleter {
 
         List<String> names = new ArrayList<>();
         for (FactionMember member : faction.getMembers().values()) {
-            Player p = Bukkit.getPlayer(member.getProfile().getUuid());
+            Player p = Bukkit.getPlayer(member.getPlayerUUID());
             if (p != null) {
                 names.add(p.getName());
             }

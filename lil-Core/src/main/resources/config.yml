@@ -1,5 +1,24 @@
 debug-mode: true
 
+# SPAWN WORLD INFO
+world-main:
+  world-name: 'world-main'
+  spawn-location: [0, 75, 2]
+  spawn-pitch: 50
+  spawn-yaw: 5
+
+# MAP WORLD INFO
+world-map:
+  world-name: 'world-map'
+  start-y: 64
+  power: 1.5
+  tolerance: 0.025
+  structure-size: 11
+  spacing: -1
+
+# CORE PREFIX
+core-prefix: '&8[&3&l🛠&8] &b&lSERVER &8[&3&l🛠&8] &r'
+
 # PROFILE DEFAULT VALUES
 starting-level: 1
 max-level: 100
@@ -14,6 +33,7 @@ starting-souls: 5
 tablist:
   header: "&6Welcome to {serverName}\n&7Profile: {profileId}"
   footer: "&aSouls: {souls} &8| &eCoins: {coins} &8| &bLevel: {level}"
+  format: "&8[&b{level}&8] {rank}{player}"
 
 # SCOREBOARD FORMAT
 scoreboard:
@@ -34,4 +54,4 @@ scoreboard:
 
 # CHAT FORMATTING
 chat:
-  format: "{rank}{player}&8: {message}"
+  format: "&8[&b{level}&8] {rank}{player}&8: {message}"

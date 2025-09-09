@@ -1,5 +1,5 @@
 Group,Task,Score,Late,CompletedDate,Prerequisite
-XP & Level,"Analyze XP sources (kills, quests, events)",0,False,,
+XP & Level,"Analyze XP sources (kills, quests, events)",100,False,2025-05-25 12:53,
 XP & Level,Adjust XP-to-level formula,0,False,,1
 XP & Level,Add XP multipliers for zones/difficulty,0,False,,1
 XP & Level,Simulate 30 players and test pacing,0,False,,2

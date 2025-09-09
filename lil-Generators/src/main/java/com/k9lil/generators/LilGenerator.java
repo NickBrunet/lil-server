@@ -1,115 +1,86 @@
 package com.k9lil.generators;
 
 import com.k9lil.core.LilCore;
-import com.k9lil.core.listeners.ProfileLoadListener;
-import com.k9lil.generators.commands.DebugGeneratorsCommand;
-import com.k9lil.generators.commands.GenStatusCommand;
-import com.k9lil.generators.commands.GeneratorsReloadCommand;
-import com.k9lil.generators.commands.GiveGeneratorCommand;
-import com.k9lil.generators.generators.GeneratorManager;
-import com.k9lil.generators.items.GeneratorItemFactory;
-import com.k9lil.generators.listeners.GeneratorBreakListener;
-import com.k9lil.generators.listeners.GeneratorPlaceListener;
+import com.k9lil.core.items.CustomItemManager;
+import com.k9lil.core.utils.ColorUtil;
+import com.k9lil.generators.listeners.GeneratorListener;
+import com.k9lil.generators.listeners.ProfileListener;
+import com.k9lil.generators.managers.GeneratorManager;
+import com.k9lil.generators.managers.GeneratorSessionManager;
 import com.k9lil.generators.storage.GeneratorStorage;
-import com.k9lil.generators.utils.GeneratorInitializer;
-import com.k9lil.profile.player.*;
+import com.k9lil.profile.player.ProfileManager;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.util.List;
 
 public class LilGenerator extends JavaPlugin {
 
-    private GeneratorInitializer generatorInitializer;
-    private GeneratorManager generatorManager;
-    private GeneratorItemFactory generatorItemFactory;
-    private ProfileManager profileManager;
-    private GeneratorStorage generatorStorage;
+    private static LilCore lilCore;
+    private static LilGenerator plugin;
+    private static ProfileManager profileManager;
+    private static CustomItemManager customItemManager;
+    private static GeneratorManager generatorManager;
+    private static GeneratorStorage generatorStorage;
+    private static GeneratorSessionManager generatorSessionManager;
 
-    private static LilGenerator instance;
+    private String generatorPrefix;
+    private int productionTime;
 
     @Override
     public void onEnable() {
-        instance = this;
+        plugin = this;
+        lilCore =  LilCore.getLilCore();
 
-        saveDefaultConfig();
-
-        // == INITIALIZE/CREATE MANAGERS ==
-        generatorInitializer = new GeneratorInitializer();
-        generatorManager = new GeneratorManager();
-        generatorItemFactory = new GeneratorItemFactory(this);
-        generatorStorage = new GeneratorStorage(this);
+        // == REGISTER MANAGERS ==
         profileManager = LilCore.getLilCore().getProfileManager();
+        customItemManager = LilCore.getLilCore().getCustomItemManager();
+        generatorManager = new GeneratorManager(this);
+        generatorStorage = new GeneratorStorage(this, this.getDataFolder());
+        generatorSessionManager = new GeneratorSessionManager(this);
 
-        // == INITIALIZE GENERATOR CONFIG ==
-        generatorInitializer.initialize(this);
-        List<String> allowedWorlds = generatorInitializer.getAllowedWorlds();
+        // == RELOAD CONFIG ==
+        reloadGeneratorConfig();
 
-        // == LOAD GENERATORS FROM FILE ==
-        generatorStorage.loadAll(generatorManager, profileManager);
-
-        // == VALIDATE GENERATORS ==
-        generatorManager.validateAllGenerators(generatorInitializer.getTierData(), allowedWorlds);
-
-        // == GENERATOR LOOP ==
-        generatorInitializer.startGeneratorSystem(this, generatorManager);
-
-        // == REGISTER GENERATOR PLACE/BREAK LISTENERS ==
-        getServer().getPluginManager().registerEvents(
-                new GeneratorPlaceListener(this, generatorItemFactory, generatorManager, profileManager, generatorInitializer), this);
-        getServer().getPluginManager().registerEvents(
-                new GeneratorBreakListener(generatorManager, generatorItemFactory), this);
-
-        // == REGISTER PLAYER PROFILE LOADING EVENT ==
-        // will fix generator linkage problems on joining/leaving
-        getServer().getPluginManager().registerEvents(
-                new ProfileLoadListener(LilCore.getLilCore()), this);
-
-        // == COMMANDS ==
-        getCommand("debuggens").setExecutor(new DebugGeneratorsCommand(generatorManager, profileManager));
-        getCommand("givegen").setExecutor(new GiveGeneratorCommand(generatorInitializer, generatorItemFactory, profileManager));
-        getCommand("generatorsreload").setExecutor(new GeneratorsReloadCommand());
-        getCommand("genstatus").setExecutor(new GenStatusCommand(
-                generatorManager, generatorInitializer, profileManager
-        ));
+        // == EVENT LISTENERS ==
+        getServer().getPluginManager().registerEvents(new ProfileListener(this), this);
+        getServer().getPluginManager().registerEvents(new GeneratorListener(this), this);
 
     }
 
     @Override
     public void onDisable() {
-        // == VALIDATE GENERATORS ==
-        List<String> allowedWorlds = generatorInitializer.getAllowedWorlds();
-        generatorManager.validateAllGenerators(generatorInitializer.getTierData(), allowedWorlds);
-
-        // == SAVE ALL GENERATORS TO FILE ==
-        if (generatorStorage != null && generatorManager != null) {
-            generatorStorage.saveAll(generatorManager);
-        }
-
-        // == STOP GENERATOR LOOP ==
-        if (generatorInitializer != null) {
-            generatorInitializer.stopGeneratorSystem();
-        }
+        generatorStorage.saveGenerators();
     }
 
-    // == Accessors if needed elsewhere ==
-    public GeneratorManager getGeneratorManager() {
-        return generatorManager;
+    // == MAIN RELOAD METHOD ==
+    public void reloadGeneratorConfig(){
+        saveDefaultConfig();
+        reloadConfig();
+        generatorPrefix = getConfig().getString("generator-prefix");
+        productionTime = getConfig().getInt("production-time");
     }
 
-    public GeneratorInitializer getGeneratorInitializer() {
-        return generatorInitializer;
+    // == GET MANAGERS ==
+    public static LilGenerator getLilGenerator() {
+        return plugin;
+    }
+    public GeneratorManager getGeneratorManager() { return generatorManager; }
+    public ProfileManager getProfileManager() { return profileManager; }
+    public CustomItemManager getCustomItemManager() { return customItemManager; }
+    public GeneratorSessionManager getGeneratorSessionManager() { return generatorSessionManager; }
+
+    public String getGeneratorPrefix() { return generatorPrefix; }
+    public int getProductionTime() { return productionTime; }
+
+    public void sendMessage(CommandSender sender, String message){
+        lilCore.sendMessage(sender, message);
     }
 
-    public GeneratorItemFactory getGeneratorItemFactory() {
-        return generatorItemFactory;
+    public void sendActionBar(CommandSender sender, String message){
+        lilCore.sendActionBar(sender, message);
     }
 
-    public ProfileManager getProfileManager() {
-        return profileManager;
-    }
-
-    // Returns the current instance being used
-    public static LilGenerator getInstance() {
-        return instance;
+    public void sendGeneratorMessage(CommandSender sender, String message){
+        lilCore.sendMessage(sender, generatorPrefix + message);
     }
 }

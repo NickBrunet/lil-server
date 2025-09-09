@@ -1,0 +1,67 @@
+category: defense
+items:
+  common_defense:
+    material: WHITE_GLAZED_TERRACOTTA
+    name: "&f&lCOMMON DEFENSE"
+    health: 20
+    lore:
+      - "&7Health: &a❤{health}"
+      - ""
+      - "&7Used to protect precious resources"
+      - "&7from enemy factions."
+      - ""
+      - "&c&oCan be damaged by explosives"
+      - ""
+      - "&8Defence"
+  uncommon_defense:
+    material: YELLOW_GLAZED_TERRACOTTA
+    name: "&e&lUNCOMMON DEFENSE"
+    health: 20
+    lore:
+      - "&7Health: &a❤{health}"
+      - ""
+      - "&7Used to protect precious resources"
+      - "&7from enemy factions."
+      - ""
+      - "&c&oCan be damaged by explosives"
+      - ""
+      - "&8Defence"
+  rare_defense:
+    material: ORANGE_GLAZED_TERRACOTTA
+    name: "&6&lRARE DEFENSE"
+    health: 20
+    lore:
+      - "&7Health: &a❤{health}"
+      - ""
+      - "&7Used to protect precious resources"
+      - "&7from enemy factions."
+      - ""
+      - "&c&oCan be damaged by explosives"
+      - ""
+      - "&8Defence"
+  epic_defense:
+    material: RED_GLAZED_TERRACOTTA
+    name: "&c&lEPIC DEFENSE"
+    health: 20
+    lore:
+      - "&7Health: &a❤{health}"
+      - ""
+      - "&7Used to protect precious resources"
+      - "&7from enemy factions."
+      - ""
+      - "&c&oCan be damaged by explosives"
+      - ""
+      - "&8Defence"
+  legendary_defense:
+    material: PINK_GLAZED_TERRACOTTA
+    name: "&d&lLEGENDARY DEFENSE"
+    health: 20
+    lore:
+      - "&7Health: &a❤{health}"
+      - ""
+      - "&7Used to protect precious resources"
+      - "&7from enemy factions."
+      - ""
+      - "&c&oCan be damaged by explosives"
+      - ""
+      - "&8Defence"

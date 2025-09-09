@@ -1,0 +1,254 @@
+category: ARMOR
+items:
+  common_helmet:
+    material: LEATHER_HELMET
+    name: "&f&lCOMMON HELMET"
+    dyed: "white"
+    defence: 1
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &f&lCOMMON &7Mobs"
+      - ""
+      - "&e&oBase armor."
+      - ""
+      - "&8Armor"
+  common_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "&f&lCOMMON CHESTPLATE"
+    dyed: "white"
+    defence: 2
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &f&lCOMMON &7Mobs"
+      - ""
+      - "&e&oBase armor."
+      - ""
+      - "&8Armor"
+  common_leggings:
+    material: LEATHER_LEGGINGS
+    name: "&f&lCOMMON LEGGINGS"
+    dyed: "white"
+    defence: 1
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &f&lCOMMON &7Mobs"
+      - ""
+      - "&e&oBase armor."
+      - ""
+      - "&8Armor"
+  common_boots:
+    material: LEATHER_BOOTS
+    name: "&f&lCOMMON BOOTS"
+    dyed: "white"
+    defence: 1
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &f&lCOMMON &7Mobs"
+      - ""
+      - "&e&oBase armor."
+      - ""
+      - "&8Armor"
+  uncommon_helmet:
+    material: LEATHER_HELMET
+    name: "&e&lUNCOMMON HELMET"
+    dyed: "yellow"
+    defence: 2
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &e&lUNCOMMON &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  uncommon_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "&e&lUNCOMMON CHESTPLATE"
+    dyed: "yellow"
+    defence: 4
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &e&lUNCOMMON &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  uncommon_leggings:
+    material: LEATHER_LEGGINGS
+    name: "&e&lUNCOMMON LEGGINGS"
+    dyed: "yellow"
+    defence: 2
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &e&lUNCOMMON &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  uncommon_boots:
+    material: LEATHER_BOOTS
+    name: "&e&lUNCOMMON BOOTS"
+    dyed: "yellow"
+    defence: 2
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &e&lUNCOMMON &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  rare_helmet:
+    material: LEATHER_HELMET
+    name: "&6&lRARE HELMET"
+    dyed: "orange"
+    defence: 3
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &6&lRARE &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  rare_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "&6&lRARE CHESTPLATE"
+    dyed: "orange"
+    defence: 5
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &6&lRARE &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  rare_leggings:
+    material: LEATHER_LEGGINGS
+    name: "&6&lRARE LEGGINGS"
+    dyed: "orange"
+    defence: 4
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &6&lRARE &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  rare_boots:
+    material: LEATHER_BOOTS
+    name: "&6&lRARE BOOTS"
+    dyed: "orange"
+    defence: 3
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &6&lRARE &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  epic_helmet:
+    material: LEATHER_HELMET
+    name: "&c&lEPIC HELMET"
+    dyed: "red"
+    defence: 4
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &c&lEPIC &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  epic_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "&c&lEPIC CHESTPLATE"
+    dyed: "red"
+    defence: 6
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &c&lEPIC &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  epic_leggings:
+    material: LEATHER_LEGGINGS
+    name: "&c&lEPIC LEGGINGS"
+    dyed: "red"
+    defence: 6
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &c&lEPIC &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"
+  epic_boots:
+    material: LEATHER_BOOTS
+    name: "&c&lEPIC BOOTS"
+    dyed: "red"
+    defence: 4
+    lore:
+      - "&7Defence: &e+{defense}"
+      - ""
+      - "&7Provides damage reduction against"
+      - "&7all forms of incomming damage."
+      - "&ex3 Stats&7 against &c&lEPIC &7Mobs"
+      - ""
+      - "&c&oDowngrade armor on death."
+      - "&c&oOccurs on equipped armor."
+      - ""
+      - "&8Armor"

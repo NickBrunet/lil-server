@@ -1,0 +1,66 @@
+category: temporary
+items:
+  cobblestone:
+    material: COBBLESTONE
+    name: "&f&lCOBBLESTONE"
+    aliveFor: 60
+    effectTime: 0
+    lore:
+      - ""
+      - "&7Alive For: &e{aliveFor}s"
+      - "&7Used to navigate the map"
+      - ""
+      - "&8Temporary"
+  ladder:
+    material: LADDER
+    name: "&f&lLADDER"
+    aliveFor: 60
+    effectTime: 0
+    lore:
+      - ""
+      - "&7Alive For: &e{aliveFor}s"
+      - "&7Used to navigate the map"
+      - ""
+      - "&8Temporary"
+  jump_block:
+    material: SLIME_BLOCK
+    name: "&a&lJUMP BLOCK"
+    aliveFor: 60
+    effectTime: 5
+    lore:
+      - ""
+      - "&7Alive For: &e{aliveFor}s"
+      - "&7Effect time: &e{effectTime}s"
+      - ""
+      - "&7Upon stepping on this magical"
+      - "&7block you will gain &ejump 5"
+      - ""
+      - "&8Temporary"
+  health_block:
+    material: REDSTONE_BLOCK
+    name: "&c&lHEALTH BLOCK"
+    aliveFor: 60
+    effectTime: 5
+    lore:
+      - ""
+      - "&7Alive For: &e{aliveFor}s"
+      - "&7Effect time: &e{effectTime}s"
+      - ""
+      - "&7Upon stepping on this magical"
+      - "&7block you will gain &ehealing 3"
+      - ""
+      - "&8Temporary"
+  speed_block:
+    material: GOLD_BLOCK
+    name: "&e&lSPEED BLOCK"
+    aliveFor: 60
+    effectTime: 5
+    lore:
+      - ""
+      - "&7Alive For: &e{aliveFor}s"
+      - "&7Effect time: &e{effectTime}s"
+      - ""
+      - "&7Upon stepping on this magical"
+      - "&7block you will gain &espeed 3"
+      - ""
+      - "&8Temporary"

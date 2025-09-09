@@ -10,7 +10,7 @@ public class RankManager {
 
     private final JavaPlugin plugin;
     private FileConfiguration config;
-    private final Map<String, Rank> ranks = new HashMap<>();
+    private static final Map<String, Rank> ranks = new HashMap<>();
 
     public RankManager(JavaPlugin plugin) {
         this.plugin = plugin;

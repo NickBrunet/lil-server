@@ -18,13 +18,13 @@
         </dependency>
         <dependency>
             <groupId>com.k9lil</groupId>
-            <artifactId>lil-Core</artifactId>
+            <artifactId>lil-Profile</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.k9lil</groupId>
-            <artifactId>lil-Profile</artifactId>
+            <artifactId>lil-Core</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>

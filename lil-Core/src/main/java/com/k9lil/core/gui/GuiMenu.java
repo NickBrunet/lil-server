@@ -1,7 +1,7 @@
 package com.k9lil.core.gui;
 
 import com.k9lil.core.LilCore;
-import com.k9lil.core.utils.ColorText;
+import com.k9lil.core.utils.ColorUtil;
 import com.k9lil.profile.player.PlayerProfile;
 import com.k9lil.profile.player.ProfileManager;
 import org.bukkit.Bukkit;
@@ -29,7 +29,7 @@ public class GuiMenu implements Gui {
         this.profileManager = plugin.getProfileManager();
 
         int size = section.getInt("size", 27);
-        String title = ColorText.format(section.getString("title", "Menu"));
+        String title = ColorUtil.format(section.getString("title", "Menu"));
         this.inventory = Bukkit.createInventory(null, size, title);
 
         Map<String, GuiSlot> itemMap = new HashMap<>();
@@ -47,11 +47,11 @@ public class GuiMenu implements Gui {
                 ItemStack item = new ItemStack(material);
                 ItemMeta meta = item.getItemMeta();
                 if (meta != null) {
-                    meta.setDisplayName(ColorText.format(data.getString("name", "")));
+                    meta.setDisplayName(ColorUtil.format(data.getString("name", "")));
                     List<String> lore = data.getStringList("lore");
                     if (!lore.isEmpty()) {
                         List<String> coloredLore = lore.stream()
-                                .map(ColorText::format)
+                                .map(ColorUtil::format)
                                 .toList(); // Java 16+ (use .collect(Collectors.toList()) if <16)
                         meta.setLore(coloredLore);
                     }
@@ -116,10 +116,10 @@ public class GuiMenu implements Gui {
                 ItemStack defItem = new ItemStack(defMaterial);
                 ItemMeta defMeta = defItem.getItemMeta();
                 if (defMeta != null) {
-                    defMeta.setDisplayName(ColorText.format(defaultItemSection.getString("name", "")));
+                    defMeta.setDisplayName(ColorUtil.format(defaultItemSection.getString("name", "")));
                     List<String> lore = defaultItemSection.getStringList("lore");
                     if (!lore.isEmpty()) {
-                        List<String> coloredLore = lore.stream().map(ColorText::format).toList();
+                        List<String> coloredLore = lore.stream().map(ColorUtil::format).toList();
                         defMeta.setLore(coloredLore);
                     }
                     defItem.setItemMeta(defMeta);
@@ -171,7 +171,7 @@ public class GuiMenu implements Gui {
             // Add more: {souls}, {coins}, etc.
         }
 
-        return ColorText.format(result);
+        return ColorUtil.format(result);
     }
 
 
